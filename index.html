@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.0.1</title>
+<title>辦公室舒壓娃娃 v2.1</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#2b2340;--pink:#ff6b9d;--yellow:#ffd166;--mint:#7be0c3;--card:#fffaf2}
 body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(160deg,#ffe3ec,#e3f2ff 55%,#e6ffe9);color:var(--ink);min-height:100dvh}
 .wrap{max-width:540px;margin:0 auto;padding:14px 14px 96px}
-h1{font-size:26px;margin:6px 0 2px;text-align:center;letter-spacing:1px}
+h1{font-size:23px;margin:6px 0 2px;text-align:center;letter-spacing:1px}
 .sub{text-align:center;opacity:.75;font-size:13px;margin-bottom:12px}
 .card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,35,64,.85);padding:14px;margin-bottom:14px}
-.preview{background:radial-gradient(circle at 50% 30%,#fff 0,#ffeef6 55%,#ffd9e8 100%);border-radius:18px;border:2px dashed #e8a2bf;display:flex;align-items:flex-end;justify-content:center;height:318px;overflow:hidden;position:relative}
+.preview{background:radial-gradient(circle at 50% 30%,#fff 0,#ffeef6 55%,#ffd9e8 100%);border-radius:18px;border:2px dashed #e8a2bf;display:flex;align-items:flex-end;justify-content:center;height:228px;overflow:hidden;position:sticky;top:8px;z-index:15;box-shadow:0 6px 14px rgba(43,35,64,.18)}
 .preview .floor{position:absolute;bottom:18px;width:62%;height:26px;background:rgba(43,35,64,.14);border-radius:50%}
-#previewChar{height:300px;display:flex;align-items:flex-end;}
-#previewChar svg{height:300px;width:auto;display:block;}animation:bob 2.2s ease-in-out infinite;transform-origin:50% 100%}
+#previewChar{height:212px;display:flex;align-items:flex-end;}
+#previewChar svg{height:212px;width:auto;display:block;}animation:bob 2.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.group{margin:13px 0}
-.group label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
+.group{margin:7px 0;display:flex;align-items:center;gap:8px}
+.group label{flex:0 0 56px;font-weight:800;font-size:14px}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:5px 2px;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto}
+.sw{flex:0 0 auto}
+.scold .group{display:block}
 .chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--yellow);font-weight:800;box-shadow:2px 3px 0 rgba(43,35,64,.8)}
 .sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--ink);cursor:pointer;padding:0}
@@ -112,6 +116,17 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
 @keyframes belly{0%,100%{transform:translateX(-50%) scale(1,1)}30%{transform:translateX(-50%) scale(1.16,.9)}55%{transform:translateX(-50%) scale(.94,1.08)}78%{transform:translateX(-50%) scale(1.07,.96)}}
 .anim-armwave{animation:armwave .65s ease}
 @keyframes armwave{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-7deg)}55%{transform:translateX(-50%) rotate(7deg)}80%{transform:translateX(-50%) rotate(-4deg)}}
+
+#statusFx{position:absolute;left:50%;bottom:22px;width:248px;height:312px;transform:translateX(-50%);z-index:4;pointer-events:none}
+#statusFx .flame{position:absolute;font-size:52px;animation:flick .32s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px rgba(255,120,0,.8))}
+@keyframes flick{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.18) rotate(6deg) translateY(-8px)}}
+#statusFx .iceblock{position:absolute;inset:6px 14px;background:linear-gradient(150deg,rgba(190,235,255,.55),rgba(120,200,255,.35) 55%,rgba(220,245,255,.6));border:4px solid rgba(160,220,255,.9);border-radius:34px;box-shadow:inset 0 0 34px rgba(255,255,255,.75)}
+#statusFx .iceblock span{position:absolute;font-size:34px}
+.anim-dodge{animation:dodge .85s ease}
+@keyframes dodge{0%,100%{transform:translateX(-50%) rotate(0)}18%{transform:translateX(-78%) translateY(14px) rotate(-11deg)}42%{transform:translateX(-24%) translateY(8px) rotate(11deg)}66%{transform:translateX(-72%) translateY(16px) rotate(-9deg)}85%{transform:translateX(-34%) rotate(6deg)}}
+.anim-shiver{animation:shiver .5s linear infinite}
+@keyframes shiver{0%,100%{transform:translateX(-50.7%)}50%{transform:translateX(-49.3%)}}
+.tool svg,.weaponfly svg,#weaponCursor svg{width:1.15em;height:1.15em;vertical-align:-0.22em}
 </style>
 </head>
 <body>
@@ -122,7 +137,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
     <div class="sub">捏一隻討厭鬼娃娃，帶去各場景好好「照顧」它（卡通版，不流血、不會壞）</div>
     <div class="card">
       <div class="preview"><div class="floor"></div><div id="previewChar"></div></div>
-      <div class="group"><label>給它取個名字</label><input type="text" id="nameInput" maxlength="12" placeholder="例如：受氣包"></div>
+      <div class="group"><label>名字</label><input type="text" id="nameInput" maxlength="12" placeholder="給它取個名字，例如：受氣包" style="flex:1;min-width:0;padding:9px 12px"></div>
       <div id="controls"></div>
       <div class="rowbtns"><button class="btn" id="randomBtn">🎲 隨機造型</button></div>
     </div>
@@ -149,6 +164,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
       <div class="bubble" id="bubble">嗨…你、你要幹嘛？🥺</div>
       <div class="shout hidden" id="shout"></div>
       <div id="charBox" title="點不同部位，或滑動甩巴掌"></div>
+      <div id="statusFx"></div>
       <canvas id="trail"></canvas>
       <div id="weaponCursor">🖐️</div>
     </div>
@@ -160,7 +176,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.0.1</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.1</div>
   </section>
 </div>
 
@@ -237,6 +253,7 @@ function charSVG(){
   else if(expr==='squeeze'){eyes=eyePair(x=>`<path d="M ${x-11} ${ey-8} L ${x+9} ${ey} L ${x-11} ${ey+8}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round" transform="${x>150?`translate(${2*(150-x)} 0) scale(-1 1) translate(${-2*150} 0)`:''}"/>`);mouth=`<ellipse cx="150" cy="142" rx="11" ry="13" fill="#8a3b4d"/>`;}
   else if(expr==='cry'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey} Q ${x} ${ey+10} ${x+12} ${ey}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M134 146 Q150 132 166 146" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;extra=`<path d="M ${150-ex-16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/><path d="M ${150+ex+16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/>`;brows=`<path d="M ${150-ex-13} 86 L ${150-ex+11} 92 M ${150+ex+13} 86 L ${150+ex-11} 92" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
   else if(expr==='shock'||expr==='beg'){const r=expr==='beg'?13:11;eyes=eyePair(x=>`<circle cx="${x}" cy="${ey}" r="${r}" fill="#fff" stroke="${dark}" stroke-width="3"/><circle cx="${x}" cy="${ey+2}" r="5" fill="${dark}"/><circle cx="${x-3}" cy="${ey-3}" r="2.4" fill="#fff"/>`);mouth=expr==='beg'?`<path d="M138 144 Q150 136 162 144" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`:`<ellipse cx="150" cy="143" rx="10" ry="13" fill="#8a3b4d"/>`;brows=`<path d="M ${150-ex-12} 84 Q ${150-ex} 76 ${150-ex+12} 84 M ${150+ex-12} 84 Q ${150+ex} 76 ${150+ex+12} 84" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
+  else if(expr==='laugh'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey-4} Q ${x} ${ey+9} ${x+12} ${ey-4}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M130 134 Q150 166 170 134 Q150 144 130 134 Z" fill="#8a3b4d"/><path d="M140 150 Q150 158 160 150 L157 142 Q150 146 143 142 Z" fill="#ff8fab"/>`;extra=`<path d="M ${150-ex-18} 108 q-9 24 0 34 q9 -10 0 -34" fill="#6ec6ff"/><path d="M ${150+ex+18} 108 q-9 24 0 34 q9 -10 0 -34" fill="#6ec6ff"/>`;brows=`<path d="M ${150-ex-12} 84 Q ${150-ex} 76 ${150-ex+12} 86 M ${150+ex-12} 86 Q ${150+ex} 76 ${150+ex+12} 84" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
   else if(expr==='hot'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey-2} Q ${x} ${ey+7} ${x+12} ${ey-2}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M136 138 Q150 148 164 138 L160 156 Q150 163 140 156 Z" fill="#ff8fab"/>`;extra=`<text x="88" y="86" font-size="22">💦</text><text x="192" y="80" font-size="22">💦</text>`;}
   else if(expr==='happy'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey+3} Q ${x} ${ey-10} ${x+12} ${ey+3}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M132 136 Q150 156 168 136 Q150 144 132 136 Z" fill="#8a3b4d"/>`;}
   else{
@@ -365,21 +382,30 @@ function doAction(a){
   const tx=r.left+pos[0]*r.w,ty=r.top+pos[1]*r.h;
   flyWeapon(a.icon,tx,ty);hitMark(tx,ty,'💥');
   playAnim(a.anim);
+  if(/羽毛/.test(a.label)){playAnim('anim-dodge');setExpr('laugh',1700);say(pick(FEATHER_LINES));particles(a.p,14);snd('tickle');addStress(7);if(navigator.vibrate)navigator.vibrate([25,35,25]);return;}
   setExpr(a.expr,1500);say(pick(a.lines));particles(a.p);snd(a.snd);squeak((PARTS[part]||PARTS.body).pitch);addStress(7);
+  if(/辣椒噴火|烤吐司/.test(a.label))setStatus('burn');
+  if(/冰塊雨/.test(a.label))setStatus('freeze');
   if(navigator.vibrate)navigator.vibrate(35);
 }
 /* 點擊/滑動由 bindGestures 處理 */
 
 /* ---------- 武器與部位 ---------- */
 let toolId='slap';
+const PILLOW_SVG='<svg viewBox="0 0 64 64"><path d="M10 16 Q6 8 15 12 Q32 6 49 12 Q58 8 54 16 Q60 32 54 48 Q58 56 49 52 Q32 58 15 52 Q6 56 10 48 Q4 32 10 16 Z" fill="#fdfaff" stroke="#2b2340" stroke-width="3.5"/><path d="M16 20 Q32 15 48 20 M16 44 Q32 49 48 44" fill="none" stroke="#c9b8e8" stroke-width="3" stroke-linecap="round"/></svg>';
+const MACE_SVG='<svg viewBox="0 0 64 64"><rect x="28" y="34" width="8" height="26" rx="4" transform="rotate(24 32 47)" fill="#a9744f" stroke="#2b2340" stroke-width="3"/><g fill="#8a93a3" stroke="#2b2340" stroke-width="2.6"><circle cx="30" cy="24" r="15" fill="#6e7a8a"/><path d="M30 2 L35 14 L25 14 Z"/><path d="M10 12 L20 18 L13 26 Z"/><path d="M50 12 L40 18 L47 26 Z"/><path d="M6 32 L18 32 L13 41 Z"/><path d="M54 32 L42 32 L47 41 Z"/></g><circle cx="25" cy="19" r="4" fill="#aeb9c6"/></svg>';
 const TOOLS=[
  {id:'slap',icon:'🖐️',label:'巴掌',snd:'slap',expr:'squeeze',p:['💥','⭐','🖐️']},
  {id:'poke',icon:'👉',label:'戳戳',snd:'poke',expr:'shock',p:['👉','⭐','💢']},
  {id:'hammer',icon:'🔨',label:'充氣錘',snd:'boing',expr:'dizzy',p:['🔨','⭐','💫']},
- {id:'feather',icon:'🪶',label:'羽毛',snd:'tickle',expr:'happy',p:['🪶','😂','✨']},
+ {id:'feather',icon:'🪶',label:'羽毛',snd:'tickle',expr:'laugh',p:['🪶','😂','💦']},
  {id:'water',icon:'💦',label:'水槍',snd:'squirt',expr:'shock',p:['💧','💦','🌊']},
  {id:'chili',icon:'🌶️',label:'辣椒',snd:'fire',expr:'hot',p:['🔥','🌶️','💨']},
- {id:'pillow',icon:'🛏️',label:'枕頭',snd:'thump',expr:'dizzy',p:['💤','⭐','🪶']},
+ {id:'pillow',icon:PILLOW_SVG,label:'枕頭',snd:'thump',expr:'dizzy',p:['💤','⭐','🪶']},
+ {id:'foot',icon:'👟',label:'腳踹',snd:'kick',expr:'squeeze',p:['👟','💥','💨']},
+ {id:'mace',icon:MACE_SVG,label:'狼牙棒',snd:'boing',expr:'dizzy',p:['⭐','💫','💥']},
+ {id:'fire',icon:'🔥',label:'火燒',snd:'fire',expr:'hot',p:['🔥','💨','✨']},
+ {id:'freeze',icon:'❄️',label:'冰凍',snd:'ice',expr:'squeeze',p:['❄️','🧊','✨']},
 ];
 const tool=()=>TOOLS.find(t=>t.id===toolId);
 function renderTools(){
@@ -415,17 +441,59 @@ function hitMark(x,y,icon){
   const m=document.createElement('div');m.className='hitmark';m.textContent=icon;m.style.left=x+'px';m.style.top=y+'px';st.appendChild(m);setTimeout(()=>m.remove(),520);
 }
 function flyWeapon(icon,tx,ty){
-  const w=document.createElement('div');w.className='weaponfly';w.textContent=icon;
-  w.style.left=(tx-29)+'px';w.style.top=(ty-29)+'px';$('#stage').appendChild(w);setTimeout(()=>w.remove(),430);
+  const w=document.createElement('div');w.className='weaponfly';
+  w.innerHTML=icon;w.style.left=(tx-29)+'px';w.style.top=(ty-29)+'px';$('#stage').appendChild(w);setTimeout(()=>w.remove(),430);
 }
 function playAnim(anim){const box=$('#charBox');box.classList.remove(...box.className.split(' ').filter(c=>c.startsWith('anim-')));void box.offsetWidth;box.classList.add(anim);}
+const FEATHER_LINES=['哈哈哈不要啦！好癢好痛苦！','哈哈哈我躲！我躲還不行嗎！','笑到肚子痛了啦哈哈哈！','救命啊哈哈哈，停不下來！'];
 function hitPart(partId,x,y,tl,power=7){
   const part=PARTS[partId]||PARTS.body;
   flyWeapon(tl.icon,x,y);hitMark(x,y,'💥');
-  playAnim(tl.id==='feather'?'anim-wobble':part.anim);
-  setExpr(tl.id==='feather'||tl.id==='chili'||tl.id==='water'?tl.expr:part.expr,1500);
-  say(pick(part.lines));particles(tl.p,12);snd(tl.snd);squeak(part.pitch);addStress(power);
+  if(tl.id==='feather'){ // 痛苦大笑、躲來躲去
+    playAnim('anim-dodge');setExpr('laugh',1700);say(pick(FEATHER_LINES));
+    particles(tl.p,14);snd('tickle');[0,140,280,420].forEach((d,i)=>setTimeout(()=>squeak(900+i*90),d));
+    addStress(power);if(navigator.vibrate)navigator.vibrate([25,35,25,35,25]);return;
+  }
+  playAnim(tl.id==='foot'?'anim-fly':part.anim);
+  if(tl.id==='foot'){$('#charBox').style.setProperty('--flyx','95px');$('#charBox').style.setProperty('--flyy','-70px');$('#charBox').style.setProperty('--flyr','20deg');}
+  setExpr(['chili','water','fire','freeze'].includes(tl.id)?tl.expr:part.expr,1500);
+  say(tl.id==='foot'?pick(['哇啊！被踹飛了！','這一腳…是無影腳嗎？！','我飛出會議室了啦！']):
+      tl.id==='mace'?pick(['咚！星星…好多星星…','這狼牙棒是泡棉的吧？好暈…','頭上長包了啦！']):
+      pick(part.lines));
+  particles(tl.p,12);snd(tl.snd);squeak(part.pitch);addStress(tl.id==='foot'?power+2:power);
+  if(tl.id==='fire')setStatus('burn');
+  if(tl.id==='freeze')setStatus('freeze');
   if(navigator.vibrate)navigator.vibrate(40);
+}
+/* ---------- 火燒 / 冰凍狀態 ---------- */
+let statusFx=null,statusTimer=null,statusTick=null;
+function clearStatus(announce){
+  clearTimeout(statusTimer);clearInterval(statusTick);statusFx=null;
+  $('#statusFx').innerHTML='';$('#charBox').style.filter='';
+  if(announce)say(announce);
+}
+function setStatus(kind){
+  if(statusFx&&statusFx!==kind){ // 火冰相遇：蒸氣抵銷
+    clearStatus();particles(['💨','♨️','💦'],20);snd('sizzle');
+    say('滋滋滋…蒸氣瀰漫，我得救了！');setExpr('shock',1400);return;
+  }
+  clearTimeout(statusTimer);clearInterval(statusTick);statusFx=kind;
+  const fx=$('#statusFx'),box=$('#charBox');
+  if(kind==='burn'){
+    fx.innerHTML=[['6%','62%'],['38%','78%'],['68%','60%'],['22%','38%'],['76%','30%']].map(([l,t],i)=>`<span class="flame" style="left:${l};top:${t};animation-delay:${i*0.07}s">🔥</span>`).join('');
+    box.style.filter='saturate(1.5) hue-rotate(-12deg) brightness(1.06)';
+    playAnim('anim-hop');setExpr('hot',3200);
+    say(pick(['燒起來了！快滅火啊啊啊！','燙燙燙！我變烤娃娃了！','救命！頭髮要捲起來了！']));
+    statusTick=setInterval(()=>{particles(['🔥','💨'],5);squeak(1150);},650);
+    statusTimer=setTimeout(()=>{clearStatus('呼…滅火了，冒煙中…💨');particles(['💨','💨'],12);setExpr('dizzy',1400);},3400);
+  }else{
+    fx.innerHTML='<div class="iceblock"><span style="left:8%;top:6%">❄️</span><span style="right:8%;top:38%">❄️</span><span style="left:14%;bottom:8%">🧊</span></div>';
+    box.style.filter='saturate(.55) hue-rotate(18deg) brightness(1.12)';
+    playAnim('anim-shiver');setExpr('squeeze',3200);
+    say(pick(['凍…凍住了…動不了…','好冷…牙齒在打鼓…咯咯咯','我變冰雕了啦…']));
+    statusTick=setInterval(()=>{particles(['❄️'],3);snd('ice');},800);
+    statusTimer=setTimeout(()=>{clearStatus('喀啦！冰裂開了，我自由了！');particles(['🧊','💥','✨'],14);snd('ice');playAnim('anim-jump');setExpr('shock',1300);},3400);
+  }
 }
 function actionPart(a){
   const l=a.label;
@@ -459,6 +527,9 @@ function drawTrail(points){
   }
 }
 function swipeAttack(dx,dy,speed,x,y){
+  const tl=tool();
+  if(tl.id==='feather'){hitMark(x,y,'🪶');playAnim('anim-dodge');setExpr('laugh',1700);say(pick(FEATHER_LINES));particles(tl.p,14);snd('tickle');addStress(8);return;}
+  if(tl.id==='fire'||tl.id==='freeze'){hitMark(x,y,tl.icon);particles(tl.p,14);snd(tl.snd);setStatus(tl.id==='fire'?'burn':'freeze');addStress(8);return;}
   const power=Math.round(8+Math.min(10,speed/90));
   const box=$('#charBox');
   box.style.setProperty('--flyx',Math.max(-110,Math.min(110,dx*0.55))+'px');
@@ -476,7 +547,7 @@ function bindGestures(){
     unlockAudio();
     const p=stagePos(e);
     gesture={start:p,points:[p],t:performance.now(),hit:false,last:p,lastT:performance.now(),speed:0};
-    const wc=$('#weaponCursor');wc.textContent=tool().icon;wc.style.display='block';
+    const wc=$('#weaponCursor');wc.innerHTML=tool().icon;wc.style.display='block';
     wc.style.left=(p.x-14)+'px';wc.style.top=(p.y-48)+'px';wc.style.transform='rotate(-24deg)';
     try{st.setPointerCapture(e.pointerId);}catch(err){}
   });
@@ -582,6 +653,7 @@ function snd(kind){
   ({slap:()=>{noise(.14,.34,850,300);tone(240,65,.16,'triangle',.26);},
     whoosh:()=>noise(.28,.22,500,2600),
     thump:()=>{noise(.18,.2,300,120);tone(130,60,.22,'sine',.24);},
+    kick:()=>{noise(.22,.2,500,2400);setTimeout(()=>{noise(.14,.3,700,250);tone(200,60,.18,'triangle',.26);},110);},
     boing:()=>tone(170,540,.3,'sine',.24),
     poke:()=>tone(520,940,.12,'square',.09),
     paper:()=>noise(.4,.18,2600),
