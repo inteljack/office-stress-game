@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>辦公室舒壓娃娃 v1.0</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#2b2340;--pink:#ff6b9d;--yellow:#ffd166;--mint:#7be0c3;--card:#fffaf2}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(160deg,#ffe3ec,#e3f2ff 55%,#e6ffe9);color:var(--ink);min-height:100dvh}
+.wrap{max-width:540px;margin:0 auto;padding:14px 14px 96px}
+h1{font-size:26px;margin:6px 0 2px;text-align:center;letter-spacing:1px}
+.sub{text-align:center;opacity:.75;font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 rgba(43,35,64,.85);padding:14px;margin-bottom:14px}
+.preview{background:radial-gradient(circle at 50% 30%,#fff 0,#ffeef6 55%,#ffd9e8 100%);border-radius:18px;border:2px dashed #e8a2bf;display:flex;align-items:flex-end;justify-content:center;height:318px;overflow:hidden;position:relative}
+.preview .floor{position:absolute;bottom:18px;width:62%;height:26px;background:rgba(43,35,64,.14);border-radius:50%}
+#previewChar{height:300px;animation:bob 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.group{margin:13px 0}
+.group label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--yellow);font-weight:800;box-shadow:2px 3px 0 rgba(43,35,64,.8)}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--ink);cursor:pointer;padding:0}
+.sw.on{outline:4px solid var(--pink);transform:scale(1.12)}
+input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff}
+.rowbtns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;border:3px solid var(--ink);border-radius:16px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;background:#fff;box-shadow:3px 4px 0 rgba(43,35,64,.85)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(43,35,64,.85)}
+.btn.primary{background:var(--pink);color:#fff}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(512px,calc(100% - 28px));z-index:20}
+.hidden{display:none!important}
+/* game */
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.topbar .who{font-weight:900;font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 11px;font-weight:800;cursor:pointer;font-family:inherit}
+.meterwrap{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:4px 5px 0 rgba(43,35,64,.85);margin-bottom:12px}
+.meterline{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+.meter{height:16px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#f1eaff}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--yellow),var(--pink));transition:width .35s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
+.tab.on{background:var(--ink);color:#fff}
+.stage{position:relative;border:3px solid var(--ink);border-radius:24px;box-shadow:5px 6px 0 rgba(43,35,64,.85);height:410px;overflow:hidden;transition:background .4s}
+.stage .props{position:absolute;inset:0;pointer-events:none}
+.stage .props span{position:absolute;font-size:44px;opacity:.9;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.15))}
+.stage .ground{position:absolute;left:0;right:0;bottom:0;height:74px;background:rgba(255,255,255,.35);border-top:3px dashed rgba(43,35,64,.25)}
+#charBox{position:absolute;left:50%;bottom:26px;width:238px;height:302px;transform:translateX(-50%);cursor:pointer;transform-origin:50% 100%}
+#charBox svg{width:100%;height:100%;overflow:visible}
+.bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);max-width:86%;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:9px 14px;font-weight:800;font-size:16px;text-align:center;box-shadow:3px 4px 0 rgba(43,35,64,.7);z-index:5}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);border:7px solid transparent;border-top:9px solid var(--ink)}
+.shout{position:absolute;top:74px;left:12px;max-width:70%;background:#ff4757;color:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:900;z-index:6;transform:rotate(-3deg);box-shadow:3px 4px 0 rgba(43,35,64,.7);word-break:break-word}
+.particle{position:absolute;z-index:7;pointer-events:none;font-size:26px;animation:burst .95s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot));opacity:0}}
+.floatscore{position:absolute;right:16px;top:96px;z-index:7;font-weight:900;color:#e84393;font-size:20px;text-shadow:2px 2px 0 #fff;animation:rise 1s ease-out forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-56px);opacity:0}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.act{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:13px 8px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:3px 4px 0 rgba(43,35,64,.85)}
+.act small{display:block;font-weight:600;font-size:12px;opacity:.65;margin-top:3px}
+.act:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(43,35,64,.85)}
+.scold{margin-top:14px}
+.scoldrow{display:flex;gap:8px}
+.scoldrow input{flex:1}
+.scoldrow button{flex:0 0 auto;border:3px solid var(--ink);background:#ff4757;color:#fff;border-radius:14px;padding:0 18px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:3px 4px 0 rgba(43,35,64,.85)}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.quick button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 11px;font-family:inherit;cursor:pointer;font-size:13px}
+.hint{text-align:center;font-size:12px;opacity:.65;margin-top:12px}
+/* character animations */
+.anim-slap{animation:slap .55s ease}
+@keyframes slap{0%{transform:translateX(-50%)}25%{transform:translateX(-62%) rotate(-9deg)}55%{transform:translateX(-40%) rotate(7deg)}100%{transform:translateX(-50%)}}
+.anim-squash{animation:squash .6s ease}
+@keyframes squash{0%,100%{transform:translateX(-50%) scale(1,1)}35%{transform:translateX(-50%) scale(1.18,.72)}65%{transform:translateX(-50%) scale(.9,1.12)}}
+.anim-spin{animation:spinA .8s ease}
+@keyframes spinA{to{transform:translateX(-50%) rotate(360deg)}}
+.anim-jump{animation:jump .65s ease}
+@keyframes jump{0%,100%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(-72px) rotate(-5deg)}70%{transform:translateX(-50%) translateY(0) scale(1.12,.82)}}
+.anim-shake{animation:shake .6s ease}
+@keyframes shake{0%,100%{transform:translateX(-50%)}20%{transform:translateX(-56%) rotate(-3deg)}40%{transform:translateX(-44%) rotate(3deg)}60%{transform:translateX(-55%)}80%{transform:translateX(-45%)}}
+.anim-fly{animation:fly .85s ease}
+@keyframes fly{0%{transform:translateX(-50%)}40%{transform:translateX(-18%) translateY(-58px) rotate(16deg)}75%{transform:translateX(-72%) translateY(-10px) rotate(-10deg)}100%{transform:translateX(-50%)}}
+.anim-wobble{animation:wobble .8s ease}
+@keyframes wobble{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-8deg)}55%{transform:translateX(-50%) rotate(8deg)}80%{transform:translateX(-50%) rotate(-4deg)}}
+.anim-bounce{animation:bounceA .7s ease}
+@keyframes bounceA{0%,100%{transform:translateX(-50%) translateY(0)}30%{transform:translateX(-50%) translateY(-38px)}55%{transform:translateX(-50%) translateY(0) scale(1.14,.8)}75%{transform:translateX(-50%) translateY(-18px)}}
+@media(max-width:380px){.stage{height:380px}#charBox{width:212px;height:270px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 捏人 -->
+  <section id="creator">
+    <h1>🧸 辦公室舒壓娃娃</h1>
+    <div class="sub">捏一隻討厭鬼娃娃，帶去各場景好好「照顧」它（卡通版，不流血、不會壞）</div>
+    <div class="card">
+      <div class="preview"><div class="floor"></div><div id="previewChar"></div></div>
+      <div class="group"><label>給它取個名字</label><input type="text" id="nameInput" maxlength="12" placeholder="例如：受氣包"></div>
+      <div id="controls"></div>
+      <div class="rowbtns"><button class="btn" id="randomBtn">🎲 隨機造型</button></div>
+    </div>
+    <button class="btn primary sticky" id="startBtn">✅ 確認造型，進場景舒壓 →</button>
+  </section>
+
+  <!-- 遊戲 -->
+  <section id="game" class="hidden">
+    <div class="topbar">
+      <div class="who" id="whoLabel"></div>
+      <button class="iconbtn" id="soundBtn">🔊</button>
+      <button class="iconbtn" id="editBtn">✏️ 改造型</button>
+    </div>
+    <div class="meterwrap">
+      <div class="meterline"><span id="levelLabel">解壓值</span><span id="comboLabel"></span></div>
+      <div class="meter"><i id="meterFill"></i></div>
+    </div>
+    <div class="tabs" id="sceneTabs"></div>
+    <div class="stage" id="stage">
+      <div class="props" id="props"></div>
+      <div class="ground"></div>
+      <div class="bubble" id="bubble">嗨…你、你要幹嘛？🥺</div>
+      <div class="shout hidden" id="shout"></div>
+      <div id="charBox" title="點它戳一下"></div>
+    </div>
+    <div class="actions" id="actions"></div>
+    <div class="card scold">
+      <div class="group" style="margin:0"><label>📣 打字罵它</label>
+        <div class="scoldrow"><input type="text" id="scoldInput" maxlength="60" placeholder="把想說的話打出來…"><button id="scoldBtn">罵！</button></div>
+        <div class="quick" id="quickScold"></div>
+      </div>
+    </div>
+    <div class="hint">直接點娃娃也可以戳它・連續出手有 Combo・解壓值滿了會慶祝 🎉<br>辦公室舒壓娃娃 v1.0</div>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let cfg={name:'受氣包',gender:'m',hair:'side',hairColor:'#3a2a20',skin:'#ffd9b3',eyes:'round',glasses:'round',chin:'round',weight:'normal',height:'normal',body:'straight',outfit:'#4a7dd4'};
+try{const saved=JSON.parse(localStorage.getItem('officeStressCfg')||'null');if(saved)cfg={...cfg,...saved};}catch(e){}
+let expr='normal', sceneId='office', stress=0, total=+(localStorage.getItem('officeStressTotal')||0), combo=0, comboTimer=null, soundOn=true, exprTimer=null;
+
+const OPTIONS=[
+ ['gender','性別',[['m','👦 男'],['f','👧 女']]],
+ ['hair','髮型',[['side','側分'],['spiky','刺蝟頭'],['long','長直髮'],['ponytail','馬尾'],['bun','包包頭'],['curly','爆炸捲'],['mohawk','莫西干'],['bald','光頭']]],
+ ['hairColor','髮色',['#3a2a20','#111111','#8a5a2b','#d9a441','#b0b0b0','#e2543e','#7b4fd0','#3e9be2']],
+ ['skin','膚色',['#ffe3c2','#ffd9b3','#f2b98a','#c98a5a','#8a5a3a','#5f3d26']],
+ ['eyes','眼睛',[['round','圓圓眼'],['narrow','瞇瞇眼'],['droopy','垂垂眼'],['sparkle','閃亮眼'],['dot','豆豆眼']]],
+ ['glasses','眼鏡',[['none','不戴'],['round','圓框'],['square','方框'],['sun','墨鏡']]],
+ ['chin','下巴',[['round','圓下巴'],['pointy','尖下巴'],['square','方下巴'],['double','雙下巴']]],
+ ['weight','胖瘦',[['thin','瘦'],['normal','標準'],['round','圓潤'],['chubby','胖嘟嘟']]],
+ ['height','高矮',[['short','矮'],['normal','標準'],['tall','高'],['xtall','超高']]],
+ ['body','體型',[['straight','直筒'],['muscle','肌肉'],['pear','梨形'],['apple','蘋果']]],
+ ['outfit','衣服顏色',['#4a7dd4','#e2543e','#37b08a','#f2a541','#7b4fd0','#e86aa8','#44546a','#f5f0e6']],
+];
+
+function renderControls(){
+  $('#controls').innerHTML=OPTIONS.map(([key,label,opts])=>{
+    const isColor=opts[0]&&typeof opts[0]==='string';
+    const btns=opts.map(o=>{
+      if(isColor)return `<button type="button" class="sw ${cfg[key]===o?'on':''}" data-key="${key}" data-val="${o}" style="background:${o}" aria-label="${label}"></button>`;
+      return `<button type="button" class="chip ${cfg[key]===o[0]?'on':''}" data-key="${key}" data-val="${o[0]}">${o[1]}</button>`;
+    }).join('');
+    return `<div class="group"><label>${label}</label><div class="chips">${btns}</div></div>`;
+  }).join('');
+  document.querySelectorAll('#controls [data-key]').forEach(b=>b.onclick=()=>{cfg[b.dataset.key]=b.dataset.val;save();renderControls();renderChars();});
+}
+function save(){try{localStorage.setItem('officeStressCfg',JSON.stringify(cfg));}catch(e){}}
+
+/* ---------- 娃娃 SVG ---------- */
+function charSVG(){
+  const w={thin:.76,normal:1,round:1.22,chubby:1.45}[cfg.weight];
+  const h={short:.84,normal:1,tall:1.12,xtall:1.24}[cfg.height];
+  const bodyM={straight:[1,1,1],muscle:[1.28,.9,1.5],pear:[.88,1.3,1],apple:[1.1,1.18,1.05]}[cfg.body];
+  const rx=54*(0.82+0.18*w), skin=cfg.skin, hair=cfg.hairColor, out=cfg.outfit;
+  const shoulder=46*w*bodyM[0], hip=47*w*bodyM[1], armW=13*bodyM[2]*(0.8+0.2*w);
+  const dark='#2b2340';
+  // 臉型（下巴）
+  let face;
+  if(cfg.chin==='pointy') face=`M150 36 C ${150+rx} 36 ${150+rx} 84 ${150+rx*.86} 118 C ${150+rx*.6} 148 162 172 150 180 C 138 172 ${150-rx*.6} 148 ${150-rx*.86} 118 C ${150-rx} 84 ${150-rx} 36 150 36 Z`;
+  else if(cfg.chin==='square') face=`M150 36 C ${150+rx} 36 ${150+rx} 82 ${150+rx*.94} 116 L ${150+rx*.62} 160 L ${150-rx*.62} 160 L ${150-rx*.94} 116 C ${150-rx} 82 ${150-rx} 36 150 36 Z`;
+  else face=`M150 36 C ${150+rx} 36 ${150+rx} 86 ${150+rx*.9} 120 C ${150+rx*.72} 152 178 166 150 166 C 122 166 ${150-rx*.72} 152 ${150-rx*.9} 120 C ${150-rx} 86 ${150-rx} 36 150 36 Z`;
+  const doubleChin=cfg.chin==='double'?`<path d="M ${150-rx*.52} 158 Q 150 182 ${150+rx*.52} 158" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="4" stroke-linecap="round"/>`:'';
+  // 頭髮（後層）
+  let hairBack='';
+  if(cfg.hair==='long') hairBack=`<path d="M ${150-rx-8} 70 Q ${150-rx-16} 210 ${150-rx+2} 238 L ${150-rx+26} 238 Q ${150-rx+14} 150 ${150-rx+16} 92 Z M ${150+rx+8} 70 Q ${150+rx+16} 210 ${150+rx-2} 238 L ${150+rx-26} 238 Q ${150+rx-14} 150 ${150+rx-16} 92 Z" fill="${hair}"/>`;
+  if(cfg.hair==='ponytail') hairBack=`<path d="M ${150+rx*.7} 44 Q ${150+rx+34} 90 ${150+rx+18} 190 Q ${150+rx-6} 150 ${150+rx*.55} 84 Z" fill="${hair}"/>`;
+  // 頭髮（前層）
+  let hairFront='';
+  const cap=`M ${150-rx} 96 C ${150-rx-4} 34 110 24 150 24 C 190 24 ${150+rx+4} 34 ${150+rx} 96 C ${150+rx*.72} 62 ${150+rx*.3} 56 150 58 C ${150-rx*.3} 56 ${150-rx*.72} 62 ${150-rx} 96 Z`;
+  if(cfg.hair==='side') hairFront=`<path d="${cap}" fill="${hair}"/><path d="M ${150-rx} 92 C ${150-rx*.4} 48 ${150+rx*.5} 44 ${150+rx} 78 C ${150+rx*.3} 66 ${150-rx*.3} 72 ${150-rx} 92 Z" fill="${hair}"/>`;
+  else if(cfg.hair==='spiky') hairFront=`<polygon points="${150-rx},92 ${150-rx*.9},38 ${150-rx*.55},66 ${150-rx*.38},22 ${150-rx*.08},58 150,16 ${150+rx*.14},56 ${150+rx*.42},20 ${150+rx*.6},64 ${150+rx*.9},36 ${150+rx},92 ${150+rx*.6},64 ${150-rx*.6},64" fill="${hair}"/>`;
+  else if(cfg.hair==='long'||cfg.hair==='ponytail') hairFront=`<path d="${cap}" fill="${hair}"/><path d="M ${150-rx*.85} 84 Q 150 52 ${150+rx*.85} 84 Q 150 66 ${150-rx*.85} 84 Z" fill="${hair}"/>`;
+  else if(cfg.hair==='bun') hairFront=`<circle cx="150" cy="22" r="24" fill="${hair}"/><path d="${cap}" fill="${hair}"/>`;
+  else if(cfg.hair==='curly'){let c='';for(let i=0;i<9;i++){const a=Math.PI*(i/8);c+=`<circle cx="${150-Math.cos(a)*rx*.92}" cy="${76-Math.sin(a)*44}" r="${19+((i*7)%9)}" fill="${hair}"/>`;}hairFront=c;}
+  else if(cfg.hair==='mohawk') hairFront=`<path d="M136 78 Q138 6 150 2 Q162 6 164 78 Q150 62 136 78 Z" fill="${hair}"/>`;
+  else if(cfg.hair==='bald') hairFront=`<path d="M ${150-rx*.5} 52 Q 150 34 ${150+rx*.42} 50" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="7" stroke-linecap="round"/><path d="M146 34 q4 -12 12 -14 M156 34 q8 -9 15 -9" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  // 眼睛與表情
+  const ex=27*(0.85+0.15*w), ey=106;
+  let eyes='', brows='', mouth='', extra='';
+  const eyePair=inner=>`<g>${inner(150-ex)}${inner(150+ex)}</g>`;
+  if(expr==='dizzy'){eyes=eyePair(x=>`<text x="${x}" y="${ey+8}" font-size="26" text-anchor="middle">🌀</text>`);mouth=`<path d="M136 140 q7 -7 14 0 q7 7 14 0" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;extra=`<text x="96" y="52" font-size="24">⭐</text><text x="188" y="44" font-size="20">⭐</text>`;}
+  else if(expr==='squeeze'){eyes=eyePair(x=>`<path d="M ${x-11} ${ey-8} L ${x+9} ${ey} L ${x-11} ${ey+8}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round" transform="${x>150?`translate(${2*(150-x)} 0) scale(-1 1) translate(${-2*150} 0)`:''}"/>`);mouth=`<ellipse cx="150" cy="142" rx="11" ry="13" fill="#8a3b4d"/>`;}
+  else if(expr==='cry'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey} Q ${x} ${ey+10} ${x+12} ${ey}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M134 146 Q150 132 166 146" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;extra=`<path d="M ${150-ex-16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/><path d="M ${150+ex+16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/>`;brows=`<path d="M ${150-ex-13} 86 L ${150-ex+11} 92 M ${150+ex+13} 86 L ${150+ex-11} 92" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
+  else if(expr==='shock'||expr==='beg'){const r=expr==='beg'?13:11;eyes=eyePair(x=>`<circle cx="${x}" cy="${ey}" r="${r}" fill="#fff" stroke="${dark}" stroke-width="3"/><circle cx="${x}" cy="${ey+2}" r="5" fill="${dark}"/><circle cx="${x-3}" cy="${ey-3}" r="2.4" fill="#fff"/>`);mouth=expr==='beg'?`<path d="M138 144 Q150 136 162 144" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`:`<ellipse cx="150" cy="143" rx="10" ry="13" fill="#8a3b4d"/>`;brows=`<path d="M ${150-ex-12} 84 Q ${150-ex} 76 ${150-ex+12} 84 M ${150+ex-12} 84 Q ${150+ex} 76 ${150+ex+12} 84" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
+  else if(expr==='hot'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey-2} Q ${x} ${ey+7} ${x+12} ${ey-2}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M136 138 Q150 148 164 138 L160 156 Q150 163 140 156 Z" fill="#ff8fab"/>`;extra=`<text x="88" y="86" font-size="22">💦</text><text x="192" y="80" font-size="22">💦</text>`;}
+  else if(expr==='happy'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey+3} Q ${x} ${ey-10} ${x+12} ${ey+3}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M132 136 Q150 156 168 136 Q150 144 132 136 Z" fill="#8a3b4d"/>`;}
+  else{
+    if(cfg.eyes==='narrow') eyes=eyePair(x=>`<path d="M ${x-12} ${ey} Q ${x} ${ey+6} ${x+12} ${ey}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);
+    else if(cfg.eyes==='droopy') eyes=eyePair(x=>`<ellipse cx="${x}" cy="${ey+2}" rx="8" ry="10" fill="${dark}"/><path d="M ${x-12} ${ey-6} Q ${x} ${ey+1} ${x+12} ${ey-6}" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`);
+    else if(cfg.eyes==='sparkle') eyes=eyePair(x=>`<ellipse cx="${x}" cy="${ey}" rx="10" ry="13" fill="${dark}"/><circle cx="${x-3}" cy="${ey-4}" r="3.4" fill="#fff"/><circle cx="${x+4}" cy="${ey+4}" r="2" fill="#fff"/>`);
+    else if(cfg.eyes==='dot') eyes=eyePair(x=>`<circle cx="${x}" cy="${ey}" r="4.5" fill="${dark}"/>`);
+    else eyes=eyePair(x=>`<ellipse cx="${x}" cy="${ey}" rx="8.5" ry="12" fill="${dark}"/><circle cx="${x-3}" cy="${ey-4}" r="2.8" fill="#fff"/>`);
+    mouth=`<path d="M137 139 Q150 149 163 139" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;
+    brows=`<path d="M ${150-ex-12} 87 Q ${150-ex} 81 ${150-ex+12} 87 M ${150+ex-12} 87 Q ${150+ex} 81 ${150+ex+12} 87" fill="none" stroke="rgba(43,35,64,.65)" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  const lashes=cfg.gender==='f'&&expr==='normal'?eyePair(x=>`<path d="M ${x-11} ${ey-8} l-6 -5 M ${x+11} ${ey-8} l6 -5" stroke="${dark}" stroke-width="3.4" stroke-linecap="round"/>`):'';
+  let glasses='';
+  if(cfg.glasses==='round') glasses=`<g fill="rgba(255,255,255,.14)" stroke="${dark}" stroke-width="4"><circle cx="${150-ex}" cy="${ey}" r="21"/><circle cx="${150+ex}" cy="${ey}" r="21"/><path d="M ${150-ex+21} ${ey-4} Q150 ${ey-12} ${150+ex-21} ${ey-4}" fill="none"/></g>`;
+  else if(cfg.glasses==='square') glasses=`<g fill="rgba(255,255,255,.14)" stroke="${dark}" stroke-width="4"><rect x="${150-ex-21}" y="${ey-17}" width="42" height="34" rx="7"/><rect x="${150+ex-21}" y="${ey-17}" width="42" height="34" rx="7"/><path d="M ${150-ex+21} ${ey-6} L ${150+ex-21} ${ey-6}" fill="none"/></g>`;
+  else if(cfg.glasses==='sun') glasses=`<g fill="#23202e" stroke="${dark}" stroke-width="3"><path d="M ${150-ex-23} ${ey-14} h46 l-5 30 q-18 8 -36 0 Z"/><path d="M ${150+ex-23} ${ey-14} h46 l-5 30 q-18 8 -36 0 Z"/><path d="M ${150-ex+23} ${ey-10} L ${150+ex-23} ${ey-10}" stroke-width="5"/></g>`;
+  // 身體
+  const armsUp=['shock','squeeze','jump'].includes(expr);
+  const armL=armsUp?`M ${150-shoulder+6} 196 Q ${150-shoulder-34} 150 ${150-shoulder-40} 112`:`M ${150-shoulder+6} 196 Q ${150-shoulder-26} 238 ${150-shoulder-16} 272`;
+  const armR=armsUp?`M ${150+shoulder-6} 196 Q ${150+shoulder+34} 150 ${150+shoulder+40} 112`:`M ${150+shoulder-6} 196 Q ${150+shoulder+26} 238 ${150+shoulder+16} 272`;
+  const handL=armsUp?[150-shoulder-40,110]:[150-shoulder-16,274], handR=armsUp?[150+shoulder+40,110]:[150+shoulder+16,274];
+  const torso=`M ${150-shoulder} 188 Q150 172 ${150+shoulder} 188 L ${150+hip} 282 Q150 296 ${150-hip} 282 Z`;
+  const collar=cfg.gender==='f'?`<path d="M132 182 Q150 198 168 182 L162 172 Q150 182 138 172 Z" fill="#fff"/>`:`<path d="M134 176 L150 196 L166 176 L158 168 L150 180 L142 168 Z" fill="#fff"/><polygon points="145,182 155,182 152,222 150,230 148,222" fill="#e2543e"/>`;
+  let lower;
+  if(cfg.gender==='f') lower=`<polygon points="${150-hip},278 ${150+hip},278 ${150+hip+16},322 ${150-hip-16},322" fill="#5b4a8a"/><rect x="${150-hip*.55}" y="318" width="17" height="34" rx="8" fill="${skin}"/><rect x="${150+hip*.55-17}" y="318" width="17" height="34" rx="8" fill="${skin}"/>`;
+  else lower=`<rect x="${150-hip*.82}" y="280" width="${hip*.78}" height="70" rx="10" fill="#44546a"/><rect x="${150+hip*.04}" y="280" width="${hip*.78}" height="70" rx="10" fill="#3a4a5f"/>`;
+  const blush=expr==='hot'?0.85:0.45;
+  return `<svg viewBox="0 0 300 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(cfg.name)}">
+  <g transform="translate(150 360) scale(1 ${h}) translate(-150 -360)">
+  ${hairBack}
+  <path d="${armL}" fill="none" stroke="${out}" stroke-width="${armW+7}" stroke-linecap="round"/>
+  <path d="${armR}" fill="none" stroke="${out}" stroke-width="${armW+7}" stroke-linecap="round"/>
+  <circle cx="${handL[0]}" cy="${handL[1]}" r="12" fill="${skin}"/>
+  <circle cx="${handR[0]}" cy="${handR[1]}" r="12" fill="${skin}"/>
+  ${lower}
+  <ellipse cx="${150-hip*.45}" cy="356" rx="24" ry="10" fill="#333"/><ellipse cx="${150+hip*.45}" cy="356" rx="24" ry="10" fill="#333"/>
+  <rect x="136" y="150" width="28" height="34" rx="10" fill="${skin}"/>
+  <path d="${torso}" fill="${out}"/>${collar}
+  <circle cx="${150-rx}" cy="108" r="13" fill="${skin}"/><circle cx="${150+rx}" cy="108" r="13" fill="${skin}"/>
+  <path d="${face}" fill="${skin}"/>${doubleChin}
+  <ellipse cx="${150-rx*.58}" cy="128" rx="13" ry="8" fill="#ff9eb5" opacity="${blush}"/>
+  <ellipse cx="${150+rx*.58}" cy="128" rx="13" ry="8" fill="#ff9eb5" opacity="${blush}"/>
+  ${brows}${eyes}${lashes}
+  <path d="M150 116 q5 8 -2 12" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3.4" stroke-linecap="round"/>
+  ${mouth}${cfg.gender==='f'&&expr==='normal'?'<path d="M140 140 Q150 147 160 140" fill="none" stroke="#e86aa8" stroke-width="3" stroke-linecap="round"/>':''}
+  ${glasses}${hairFront}${extra}
+  </g></svg>`;
+}
+function renderChars(){
+  $('#previewChar').innerHTML=charSVG();
+  $('#charBox').innerHTML=charSVG();
+  $('#whoLabel').textContent='🧸 '+cfg.name;
+}
+
+/* ---------- 場景與招式 ---------- */
+const SCENES=[
+ {id:'office',label:'🏢 會議室',bg:'linear-gradient(180deg,#dbeafe,#fef3c7)',props:[['🪟',6,8],['📊',78,10],['🪑',4,58],['💻',80,60],['☕',86,38]],actions:[
+  {icon:'🖐️',label:'泡沫手打巴掌',sub:'啪！臉頰彈彈',anim:'anim-slap',expr:'squeeze',p:['💥','⭐','🖐️'],snd:'slap',lines:['嗚哇！我的臉頰在跳舞…','好痛…喔不對，是好彈！','這巴掌有開會的味道！']},
+  {icon:'📄',label:'文件雨',sub:'報告從天而降',anim:'anim-squash',expr:'dizzy',p:['📄','📑','🗂️'],snd:'paper',lines:['報告…好多報告…','我被 KPI 埋住了啦！','這份、那份、全部都要簽？！']},
+  {icon:'👉',label:'彈額頭',sub:'咚！清醒一點',anim:'anim-shake',expr:'shock',p:['💢','⭐','✨'],snd:'boing',lines:['咚！我醒了！真的醒了！','額頭在唱歌…','會議重點我都記住了！大概！']},
+  {icon:'🪑',label:'旋轉椅大迴旋',sub:'轉到頭暈眼花',anim:'anim-spin',expr:'dizzy',p:['🌀','⭐','💫'],snd:'spin',lines:['天花板在轉…地板也在轉…','我看到三個老闆了…','停～我暈車了啦～']}]},
+ {id:'water',label:'🚰 茶水間',bg:'linear-gradient(180deg,#cffafe,#dbeafe 60%,#bfdbfe)',props:[['🚰',6,12],['🫖',80,12],['🧊',84,52],['🪣',5,60]],actions:[
+  {icon:'🪣',label:'潑一桶水',sub:'嘩啦！全濕了',anim:'anim-shake',expr:'shock',p:['💧','💦','🌊'],snd:'splash',lines:['哇啊啊！好冰！好冰！','我的髮型…我的髮型啊…','這是提神醒腦服務嗎？']},
+  {icon:'🔫',label:'水槍連射',sub:'滋滋滋滋滋',anim:'anim-wobble',expr:'squeeze',p:['💧','💦','🔫'],snd:'squirt',lines:['投降！我投降還不行嗎！','眼鏡上都是水啦！','滋到我懷疑人生了…']},
+  {icon:'🫧',label:'泡泡浴',sub:'泡泡淹到下巴',anim:'anim-bounce',expr:'happy',p:['🫧','🛁','🦆'],snd:'bubble',lines:['咕嚕咕嚕…咦，好像有點舒服？','小鴨陪我泡澡耶～','泡泡鬍子，帥不帥？']},
+  {icon:'🧊',label:'冰塊雨',sub:'透心涼，心飛揚',anim:'anim-jump',expr:'shock',p:['🧊','❄️','💧'],snd:'ice',lines:['冷冷冷冷冷！','我變成冰棒了啦！','牙齒在打鼓…咯咯咯…']} ]},
+ {id:'hot',label:'🔥 熱浪區',bg:'linear-gradient(180deg,#ffedd5,#fecaca 65%,#fca5a5)',props:[['🌞',78,6],['🌶️',6,14],['🍞',82,54],['🪭',4,56]],actions:[
+  {icon:'🌶️',label:'辣椒噴火',sub:'辣到噴火（卡通版）',anim:'anim-jump',expr:'hot',p:['🔥','🌶️','💨'],snd:'fire',lines:['辣辣辣！水！給我水！','我噴火了！我是小火龍！','舌頭在跳森巴舞…']},
+  {icon:'💨',label:'熱風扇狂吹',sub:'頭髮全部飛起來',anim:'anim-fly',expr:'squeeze',p:['💨','🍃','🌀'],snd:'wind',lines:['我的髮型起飛了～～','風好大！臉都變形了！','這是免費的造型服務嗎？']},
+  {icon:'🍞',label:'烤吐司熱氣',sub:'熱到冒汗變紅',anim:'anim-wobble',expr:'hot',p:['🔥','💦','🍞'],snd:'sizzle',lines:['我快變成烤麵包了…','滋滋滋…聞到香味了嗎？','熱到想把自己塗果醬…']},
+  {icon:'🌞',label:'烈日曝曬',sub:'曬成小番茄',anim:'anim-squash',expr:'hot',p:['🌞','💦','✨'],snd:'sizzle',lines:['我變小番茄了啦 🍅','防曬！誰有防曬！','太陽公公饒了我吧…']} ]},
+ {id:'clinic',label:'🩹 醫務室',bg:'linear-gradient(180deg,#ecfdf5,#d1fae5 60%,#a7f3d0)',props:[['🩹',80,10],['💊',6,14],['🩺',84,54],['🧸',4,58]],actions:[
+  {icon:'📌',label:'軟針戳戳',sub:'戳屁股，跳起來',anim:'anim-jump',expr:'shock',p:['📌','⭐','💥'],snd:'poke',lines:['嗷！屁股開花了！','這針是軟的…但還是嚇人！','我跳得比袋鼠還高！']},
+  {icon:'🪶',label:'羽毛搔癢',sub:'癢到笑出眼淚',anim:'anim-wobble',expr:'happy',p:['🪶','😂','✨'],snd:'tickle',lines:['哈哈哈不要啦！好癢！','我投降！哈哈哈哈！','癢癢蟲大軍來襲！']},
+  {icon:'⚡',label:'電流按摩',sub:'滋滋，頭髮豎起',anim:'anim-shake',expr:'squeeze',p:['⚡','✨','💫'],snd:'zap',lines:['滋滋滋…我充電完成了！','頭髮全部站起來敬禮！','這按摩也太有精神了吧！']},
+  {icon:'🩹',label:'貼滿OK繃',sub:'變成木乃伊娃娃',anim:'anim-bounce',expr:'beg',p:['🩹','💖','✨'],snd:'boing',lines:['我被包成禮物了…','這樣還有人認得出我嗎？','嗚…謝謝你的照顧啦…']} ]},
+ {id:'gym',label:'🏋️ 健身房',bg:'linear-gradient(180deg,#f3e8ff,#e9d5ff 60%,#ddd6fe)',props:[['🏋️',78,12],['⚽',6,56],['🚴',82,56],['🥊',5,12]],actions:[
+  {icon:'🏃',label:'跑步機加速',sub:'跑到腳底冒煙',anim:'anim-shake',expr:'hot',p:['💨','👟','💦'],snd:'run',lines:['太快了太快了！腳不是我的了！','我是在逃離加班嗎？！','呼…呼…我瘦了嗎？']},
+  {icon:'⚽',label:'瑜珈球砸臉',sub:'砰！彈彈彈',anim:'anim-squash',expr:'dizzy',p:['⚽','⭐','💥'],snd:'boing',lines:['球…球比我還大…','我被彈到天花板了！','這球是來報仇的吧！']},
+  {icon:'🏋️',label:'舉啞鈴',sub:'舉到臉漲紅',anim:'anim-wobble',expr:'squeeze',p:['💪','💦','✨'],snd:'grunt',lines:['嘿…咻…我可以的…大概！','手臂在發抖啦！','肌肉！我的肌肉醒了！']},
+  {icon:'🥊',label:'拳擊沙包搖',sub:'被搖來搖去',anim:'anim-fly',expr:'dizzy',p:['🥊','💫','⭐'],snd:'slap',lines:['我是沙包…我是沙包…','搖啊搖，搖到外婆橋…','頭好暈，想吐彩虹了…']} ]},
+];
+function scene(){return SCENES.find(s=>s.id===sceneId)}
+function renderScene(){
+  const sc=scene();
+  $('#stage').style.background=sc.bg;
+  $('#props').innerHTML=sc.props.map(([e,x,y])=>`<span style="left:${x}%;top:${y}%">${e}</span>`).join('');
+  $('#sceneTabs').innerHTML=SCENES.map(s=>`<button class="tab ${s.id===sceneId?'on':''}" data-scene="${s.id}">${s.label}</button>`).join('');
+  document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{sceneId=b.dataset.scene;renderScene();say(pick(['換場景了…我有不好的預感🥺','這裡…你又想幹嘛？','好吧，來吧，我準備好了（抖）']));setExpr('beg',1200);});
+  $('#actions').innerHTML=sc.actions.map((a,i)=>`<button class="act" data-act="${i}">${a.icon} ${a.label}<small>${a.sub}</small></button>`).join('');
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>doAction(sc.actions[+b.dataset.act]));
+}
+
+/* ---------- 反應 ---------- */
+function say(t){$('#bubble').textContent=t;}
+function setExpr(e,ms=1500){expr=e;renderChars();clearTimeout(exprTimer);exprTimer=setTimeout(()=>{expr='normal';renderChars();},ms);}
+function particles(list,n=14){
+  const stage=$('#stage');
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');s.className='particle';s.textContent=pick(list);
+    s.style.left=(38+Math.random()*24)+'%';s.style.top=(34+Math.random()*26)+'%';
+    s.style.setProperty('--dx',(Math.random()*260-130)+'px');
+    s.style.setProperty('--dy',(Math.random()*-190-30)+'px');
+    s.style.setProperty('--rot',(Math.random()*260-130)+'deg');
+    stage.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+function addStress(n){
+  combo++;clearTimeout(comboTimer);comboTimer=setTimeout(()=>{combo=0;updateMeter();},2600);
+  const gain=n+Math.min(combo-1,8);
+  stress+=gain;total+=gain;try{localStorage.setItem('officeStressTotal',total);}catch(e){}
+  const f=document.createElement('div');f.className='floatscore';f.textContent='+'+gain+' 解壓';$('#stage').appendChild(f);setTimeout(()=>f.remove(),1000);
+  if(stress>=100){stress=0;setTimeout(()=>{say('🎉 壓力清空！你今天超棒的！');setExpr('happy',2200);particles(['🎉','🎊','💖','⭐'],26);snd('fanfare');},650);}
+  updateMeter();
+}
+function updateMeter(){
+  $('#meterFill').style.width=Math.min(100,stress)+'%';
+  const lv=stress<25?'😤 還很火大':stress<55?'😌 有點舒壓了':stress<85?'😄 心情變好了':'🤩 快要飛起來了';
+  $('#levelLabel').textContent=`解壓值 ${stress}/100・${lv}（累計 ${total}）`;
+  $('#comboLabel').textContent=combo>1?`🔥 ${combo} 連擊！`:'';
+}
+function doAction(a){
+  const box=$('#charBox');
+  box.classList.remove(...box.className.split(' ').filter(c=>c.startsWith('anim-')));
+  void box.offsetWidth;box.classList.add(a.anim);
+  setExpr(a.expr,1500);say(pick(a.lines));particles(a.p);snd(a.snd);addStress(7);
+  if(navigator.vibrate)navigator.vibrate(35);
+}
+$('#charBox').addEventListener('click',()=>doAction({anim:'anim-squash',expr:'squeeze',p:['👉','⭐','💢'],snd:'poke',lines:['嗷！戳我幹嘛啦！','嘿！我有感覺的好嗎！','戳戳戳…你上癮了喔？','嗚…輕一點嘛🥺']}));
+
+/* ---------- 罵它 ---------- */
+const QUICK=['報告呢？！','又開會！','說好的準時下班呢？','需求又改第幾版了？','這鍋我不背！','薪水跟工作量成正比嗎？'];
+$('#quickScold').innerHTML=QUICK.map(q=>`<button>${q}</button>`).join('');
+document.querySelectorAll('#quickScold button').forEach(b=>b.onclick=()=>scold(b.textContent));
+function scold(text){
+  text=(text||'').trim();if(!text){say('你…你想罵我什麼？先打字嘛🥺');setExpr('beg',1200);return;}
+  const sh=$('#shout');sh.textContent='📣 '+text;sh.classList.remove('hidden');
+  clearTimeout(sh._t);sh._t=setTimeout(()=>sh.classList.add('hidden'),3200);
+  const rules=[
+    [/報告|簡報|文件|資料/,'報告我馬上寫！馬上！不要再瞪我了🥺'],
+    [/開會|會議/,'會議取消！我宣布今天不開會了！（小聲）'],
+    [/下班|加班|準時/,'準時下班！我幫你把老闆擋在門口！'],
+    [/改|需求|版本/,'不改了不改了！這版就是最終版！真的！'],
+    [/薪|錢|獎金/,'加薪！必須加薪！我去跟財務拚命！'],
+    [/遲到|早退/,'我錯了…鬧鐘它先動手的…'],
+    [/笨|蠢|廢|爛|討厭|去死|滾/,'嗚嗚…你罵得好兇…但我還是你的娃娃🥺'],
+    [/愛|喜歡|可愛|乖/,'咦？你突然對我好，我有點害羞了💖'],
+  ];
+  const hit=rules.find(([re])=>re.test(text));
+  setTimeout(()=>{say(hit?hit[1]:pick(['對不起對不起！都是我的錯！','嗚…我聽到了，我改，我全都改！','你罵得對…我就是個受氣包…','收到！我立刻檢討三百遍！']));setExpr(hit&&/愛|喜歡|可愛|乖/.test(text)?'happy':'cry',1800);particles(['💦','🥺','💔'],8);snd('cry');addStress(5);},420);
+  const box=$('#charBox');box.classList.remove(...box.className.split(' ').filter(c=>c.startsWith('anim-')));void box.offsetWidth;box.classList.add('anim-wobble');
+}
+$('#scoldBtn').onclick=()=>{scold($('#scoldInput').value);$('#scoldInput').value='';};
+$('#scoldInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#scoldBtn').click();});
+
+/* ---------- 音效（合成，無外部檔案） ---------- */
+let AC=null;
+function tone(f0,f1,dur,type='sine',vol=.16,delay=0){
+  if(!soundOn)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);}catch(e){}
+}
+function noise(dur=.25,vol=.12,freq=1200){
+  if(!soundOn)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const len=AC.sampleRate*dur,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=AC.createBufferSource();src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;
+  const g=AC.createGain();g.gain.value=vol;
+  src.connect(f).connect(g).connect(AC.destination);src.start();}catch(e){}
+}
+function snd(kind){
+  ({slap:()=>{noise(.12,.25,900);tone(220,70,.15,'triangle',.2);},
+    boing:()=>tone(180,520,.28,'sine',.2),
+    poke:()=>tone(500,900,.12,'square',.07),
+    paper:()=>noise(.4,.14,2600),
+    spin:()=>tone(300,900,.6,'sine',.12),
+    splash:()=>{noise(.5,.2,700);tone(400,120,.4,'sine',.08);},
+    squirt:()=>{noise(.15,.12,3200);setTimeout(()=>noise(.15,.12,3200),160);setTimeout(()=>noise(.15,.12,3200),320);},
+    bubble:()=>{tone(500,900,.15,'sine',.12);tone(650,1100,.15,'sine',.12,.16);tone(800,1300,.18,'sine',.12,.32);},
+    ice:()=>{tone(1400,900,.12,'triangle',.12);tone(1700,1100,.12,'triangle',.1,.1);tone(1200,800,.14,'triangle',.1,.2);},
+    fire:()=>noise(.55,.16,500),
+    wind:()=>noise(.7,.14,600),
+    sizzle:()=>noise(.6,.1,4200),
+    tickle:()=>{for(let i=0;i<5;i++)tone(700+Math.random()*500,1000,.09,'sine',.1,i*.11);},
+    zap:()=>tone(1200,200,.25,'sawtooth',.08),
+    run:()=>{for(let i=0;i<6;i++)noise(.06,.1,500);},
+    grunt:()=>tone(140,90,.35,'sawtooth',.1),
+    cry:()=>tone(650,380,.45,'sine',.13),
+    fanfare:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,f,.22,'triangle',.16,i*.13));},
+  }[kind]||(()=>{}))();
+}
+$('#soundBtn').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊':'🔇';};
+
+/* ---------- 流程 ---------- */
+$('#nameInput').value=cfg.name;
+$('#nameInput').addEventListener('input',e=>{cfg.name=e.target.value.trim()||'受氣包';save();renderChars();});
+$('#randomBtn').onclick=()=>{
+  OPTIONS.forEach(([key,,opts])=>{const o=pick(opts);cfg[key]=typeof o==='string'?o:o[0];});
+  save();renderControls();renderChars();snd('boing');
+};
+$('#startBtn').onclick=()=>{
+  cfg.name=$('#nameInput').value.trim()||'受氣包';save();
+  $('#creator').classList.add('hidden');$('#game').classList.remove('hidden');
+  renderScene();renderChars();updateMeter();window.scrollTo(0,0);
+  say(`我、我是${cfg.name}…手下留情啊🥺`);setExpr('beg',1600);
+};
+$('#editBtn').onclick=()=>{$('#game').classList.add('hidden');$('#creator').classList.remove('hidden');expr='normal';renderChars();window.scrollTo(0,0);};
+renderControls();renderChars();
+</script>
+</body>
+</html>
