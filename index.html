@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.2</title>
+<title>辦公室舒壓娃娃 v2.2.1</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -130,10 +130,10 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
 @keyframes dripFall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(74px);opacity:0}}
 #statusFx .wetsheen{position:absolute;inset:8% 12%;border-radius:46%;background:linear-gradient(165deg,rgba(140,200,255,.34),transparent 45%,rgba(140,200,255,.26));}
 .stage.frozen{box-shadow:inset 0 0 70px rgba(170,225,255,.95),inset 0 0 22px rgba(255,255,255,.9),5px 6px 0 rgba(43,35,64,.85)}
-.mark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:markLife 7s ease forwards}
-.mark-red{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,70,.78),rgba(255,90,90,.5) 52%,transparent 72%);box-shadow:inset 0 0 14px rgba(200,0,40,.55)}
-.mark-red:after{content:"🖐️";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;opacity:.5;filter:sepia(1) saturate(6) hue-rotate(-45deg)}
-.mark-bruise{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(70,40,140,.82),rgba(110,60,170,.55) 45%,rgba(60,90,180,.38) 66%,transparent 76%);box-shadow:inset -6px -8px 16px rgba(40,20,90,.6),inset 6px 8px 14px rgba(255,255,255,.35)}
+.mark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:markLife 2.33s ease forwards}
+.mark-red{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,70,.78),rgba(255,90,90,.5) 52%,transparent 72%);box-shadow:inset 0 0 14px rgba(200,0,40,.55)}
+.mark-red:after{content:"🖐️";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;opacity:.5;filter:sepia(1) saturate(6) hue-rotate(-45deg)}
+.mark-bruise{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(70,40,140,.82),rgba(110,60,170,.55) 45%,rgba(60,90,180,.38) 66%,transparent 76%);box-shadow:inset -6px -8px 16px rgba(40,20,90,.6),inset 6px 8px 14px rgba(255,255,255,.35)}
 @keyframes markLife{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}10%{transform:translate(-50%,-50%) scale(1.22);opacity:1}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-50%) scale(.94);opacity:0}}
 .spraydrop{position:absolute;z-index:8;font-size:22px;pointer-events:none;animation:sprayFly .34s ease-in forwards}
 @keyframes sprayFly{0%{transform:translate(0,0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(1.15);opacity:.9}}
@@ -200,7 +200,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2.1</div>
   </section>
 </div>
 
@@ -425,8 +425,7 @@ function doAction(a){
   if(/辣椒噴火|烤吐司/.test(a.label))setStatus('burn');
   if(/冰塊雨/.test(a.label))setStatus('freeze');
   if(/潑一桶水|水槍連射|泡泡浴|咖啡潑灑/.test(a.label)){if(/水槍/.test(a.label))sprayWater(tx,ty);setWet();}
-  if(/打巴掌/.test(a.label))addMark(tx,ty,'red');
-  if(/圖釘/.test(a.label))addMark(tx,ty,'bruise');
+  if(/打巴掌/.test(a.label))addMark(tx,ty,'red',part);
   if(['face','forehead','nose'].includes(part)&&/打巴掌|紙團|彈額頭/.test(a.label)&&breakGlasses())
     setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！'),650);
   if(/抽走椅子/.test(a.label))setTimeout(()=>knockOffChair(),250);
@@ -508,21 +507,22 @@ function hitPart(partId,x,y,tl,power=7){
   if(tl.id==='fire')setStatus('burn');
   if(tl.id==='freeze')setStatus('freeze');
   if(tl.id==='water'){sprayWater(x,y);setWet();say(pick(['哇！全濕了！頭髮都塌了！','滋滋滋…我變落湯雞了！','眼鏡上都是水啦！']));}
-  if(tl.id==='slap')addMark(x,y,'red');
-  if(['foot','hammer','mace'].includes(tl.id))addMark(x,y,'bruise');
+  if(tl.id==='slap')addMark(x,y,'red',partId);
+  if(['foot','hammer','mace'].includes(tl.id))addMark(x,y,'bruise',partId);
   if(['face','forehead','nose'].includes(partId)&&['slap','foot','hammer','mace','poke'].includes(tl.id)&&breakGlasses())
     setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！'),650);
   if(['foot','mace','hammer','slap'].includes(tl.id))setTimeout(()=>knockOffChair(),380);
   if(navigator.vibrate)navigator.vibrate(40);
 }
 /* ---------- 印記 / 淋濕 / 眼鏡 / 打下椅子 ---------- */
-function addMark(x,y,type){
+function addMark(x,y,type,partId){
+  if(partId!=='face')return; // 紅腫/瘀青只出現在臉上，打臉才有
   const r=charRect(),m=document.createElement('div');
   m.className='mark mark-'+type;
   m.style.left=((x-r.left)/r.w*100)+'%';m.style.top=((y-r.top)/r.h*100)+'%';
   const layer=$('#marks');layer.appendChild(m);
   while(layer.children.length>12)layer.firstChild.remove();
-  setTimeout(()=>m.remove(),7100);
+  setTimeout(()=>m.remove(),2400);
 }
 let wetTimer=null;
 function setWet(){
@@ -652,7 +652,7 @@ function swipeAttack(dx,dy,speed,x,y){
       pick(['嗚哇！甩巴掌也太順手了吧！','臉…臉飛到旁邊去了…','好暈…星星好多…']));
   particles(['🖐️','💨','⭐','💫'],16);snd('whoosh');setTimeout(()=>{snd('slap');squeak(1020);},70);
   addStress(power);if(navigator.vibrate)navigator.vibrate([30,40,60]);
-  addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'?'bruise':'red');
+  {const r=charRect();addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'?'bruise':'red',partAt((x-r.left)/r.w,(y-r.top)/r.h));}
   if(speed>620&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！'),650);
   if(speed>560)setTimeout(()=>knockOffChair(),380);
 }
