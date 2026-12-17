@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.2.1</title>
+<title>辦公室舒壓娃娃 v2.2.2</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -132,7 +132,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
 .stage.frozen{box-shadow:inset 0 0 70px rgba(170,225,255,.95),inset 0 0 22px rgba(255,255,255,.9),5px 6px 0 rgba(43,35,64,.85)}
 .mark{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:markLife 2.33s ease forwards}
 .mark-red{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,70,.78),rgba(255,90,90,.5) 52%,transparent 72%);box-shadow:inset 0 0 14px rgba(200,0,40,.55)}
-.mark-red:after{content:"🖐️";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;opacity:.5;filter:sepia(1) saturate(6) hue-rotate(-45deg)}
+.mark-red:after{content:"🖐️";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--mfs,19px);opacity:.5;filter:sepia(1) saturate(6) hue-rotate(-45deg)}
 .mark-bruise{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(70,40,140,.82),rgba(110,60,170,.55) 45%,rgba(60,90,180,.38) 66%,transparent 76%);box-shadow:inset -6px -8px 16px rgba(40,20,90,.6),inset 6px 8px 14px rgba(255,255,255,.35)}
 @keyframes markLife{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}10%{transform:translate(-50%,-50%) scale(1.22);opacity:1}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-50%) scale(.94);opacity:0}}
 .spraydrop{position:absolute;z-index:8;font-size:22px;pointer-events:none;animation:sprayFly .34s ease-in forwards}
@@ -200,7 +200,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2.1</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2.2</div>
   </section>
 </div>
 
@@ -519,7 +519,34 @@ function addMark(x,y,type,partId){
   if(partId!=='face')return; // 紅腫/瘀青只出現在臉上，打臉才有
   const r=charRect(),m=document.createElement('div');
   m.className='mark mark-'+type;
-  m.style.left=((x-r.left)/r.w*100)+'%';m.style.top=((y-r.top)/r.h*100)+'%';
+  /* 印記整個圓（含動畫峰值 1.22 倍）必須留在臉內：
+     把命中點換到娃娃 SVG 座標，圓心夾進臉部安全橢圓內縮（半徑+邊距）後的範圍 */
+  const wgt={thin:.76,normal:1,round:1.22,chubby:1.45}[cfg.weight]||1;
+  const hgt={short:.84,normal:1,tall:1.12,xtall:1.24}[cfg.height]||1;
+  const frx=54*(0.82+0.18*wgt)*0.94;                    // 臉寬（留 6% 邊）
+  const chinY=cfg.chin==='pointy'?172:cfg.chin==='square'?160:166;
+  const fcy0=118,fry0=chinY-fcy0;                        // 臉頰安全區：髮際下到下巴
+  const fcy=360+(fcy0-360)*hgt,fry=fry0*hgt;             // SVG 身高縮放 transform
+  const s=Math.min(r.w/300,r.h/372),ox=(r.w-300*s)/2,oy=(r.h-372*s)/2;
+  let size=type==='bruise'?35:32;
+  let effR=size/2*1.22+2;                                // 峰值半徑+2px 邊距
+  let rSvg=effR/s;
+  const minAx=6;                                         // 圓心至少能離中心 6 單位
+  if(rSvg>Math.min(frx,fry)-minAx){                      // 臉太小：縮小印記
+    rSvg=Math.max(8,Math.min(frx,fry)-minAx);
+    size=Math.max(14,(rSvg*s-2)*2/1.22);effR=size/2*1.22+2;rSvg=effR/s;
+    m.style.width=size+'px';m.style.height=size+'px';
+    m.style.setProperty('--mfs',(size*19/32)+'px');
+  }
+  const ax=Math.max(minAx,frx-rSvg),ay=Math.max(minAx,fry-rSvg);
+  let sx=(x-r.left-ox)/s,sy=(y-r.top-oy)/s;              // 命中點 → SVG 座標
+  const dx=sx-150,dy=sy-fcy,n=(dx*dx)/(ax*ax)+(dy*dy)/(ay*ay);
+  if(n>1){const k=1/Math.sqrt(n);sx=150+dx*k;sy=fcy+dy*k;} // 邊緣命中：圓心往內拉
+  const px=ox+sx*s,py=oy+sy*s;                           // → charWrap px
+  m.style.left=(px/r.w*100)+'%';m.style.top=(py/r.h*100)+'%';
+  m.dataset.cx=px.toFixed(1);m.dataset.cy=py.toFixed(1);m.dataset.effR=effR.toFixed(1);
+  m.dataset.faceCx=(ox+150*s).toFixed(1);m.dataset.faceCy=(oy+fcy*s).toFixed(1);
+  m.dataset.faceRx=(frx*s).toFixed(1);m.dataset.faceRy=(fry*s).toFixed(1);
   const layer=$('#marks');layer.appendChild(m);
   while(layer.children.length>12)layer.firstChild.remove();
   setTimeout(()=>m.remove(),2400);
