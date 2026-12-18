@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.2.3</title>
+<title>辦公室舒壓娃娃 v2.2.4</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -200,7 +200,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2.3</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.2.4</div>
   </section>
 </div>
 
@@ -387,7 +387,8 @@ function renderScene(){
 }
 
 /* ---------- 反應 ---------- */
-function say(t){$('#bubble').textContent=t;}
+let celebrateUntil=0;
+function say(t,low){if(low&&Date.now()<celebrateUntil)return;$('#bubble').textContent=t;}
 function setExpr(e,ms=1500){expr=e;renderChars();clearTimeout(exprTimer);exprTimer=setTimeout(()=>{expr='normal';renderChars();},ms);}
 function particles(list,n=14){
   const stage=$('#stage');
@@ -405,7 +406,7 @@ function addStress(n){
   const gain=n+Math.min(combo-1,8);
   stress+=gain;total+=gain;try{localStorage.setItem('officeStressTotal',total);}catch(e){}
   const f=document.createElement('div');f.className='floatscore';f.textContent='+'+gain+' 解壓';$('#stage').appendChild(f);setTimeout(()=>f.remove(),1000);
-  if(stress>=100){stress=0;setTimeout(()=>{say('🎉 壓力清空！你今天超棒的！');setExpr('happy',2200);particles(['🎉','🎊','💖','⭐'],26);snd('fanfare');},650);}
+  if(stress>=100){stress=0;setTimeout(()=>{celebrateUntil=Date.now()+2200;say('🎉 壓力清空！你今天超棒的！');setExpr('happy',2200);particles(['🎉','🎊','💖','⭐'],26);snd('fanfare');},650);}
   updateMeter();
 }
 function updateMeter(){
@@ -427,7 +428,7 @@ function doAction(a){
   if(/潑一桶水|水槍連射|泡泡浴|咖啡潑灑/.test(a.label)){if(/水槍/.test(a.label))sprayWater(tx,ty);setWet();}
   if(/打巴掌/.test(a.label))addMark(tx,ty,'red',part);
   if(['face','forehead','nose'].includes(part)&&/打巴掌|紙團|彈額頭/.test(a.label)&&breakGlasses())
-    setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！'),650);
+    setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！',true),650);
   if(/抽走椅子/.test(a.label))setTimeout(()=>knockOffChair(),250);
   if(navigator.vibrate)navigator.vibrate(35);
 }
@@ -510,7 +511,7 @@ function hitPart(partId,x,y,tl,power=7){
   if(tl.id==='slap')addMark(x,y,'red',partId);
   if(['foot','hammer','mace'].includes(tl.id))addMark(x,y,'bruise',partId);
   if(['face','forehead','nose'].includes(partId)&&['slap','foot','hammer','mace','poke'].includes(tl.id)&&breakGlasses())
-    setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！'),650);
+    setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！',true),650);
   if(['foot','mace','hammer','slap'].includes(tl.id))setTimeout(()=>knockOffChair(),380);
   if(navigator.vibrate)navigator.vibrate(40);
 }
@@ -680,7 +681,7 @@ function swipeAttack(dx,dy,speed,x,y){
   particles(['🖐️','💨','⭐','💫'],16);snd('whoosh');setTimeout(()=>{snd('slap');squeak(1020);},70);
   addStress(power);if(navigator.vibrate)navigator.vibrate([30,40,60]);
   {const r=charRect();addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'?'bruise':'red',partAt((x-r.left)/r.w,(y-r.top)/r.h));}
-  if(speed>620&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！'),650);
+  if(speed>620&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！',true),650);
   if(speed>560)setTimeout(()=>knockOffChair(),380);
 }
 function bindGestures(){

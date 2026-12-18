@@ -2,7 +2,7 @@
 
 - 日期：2026-12-17（Asia/Taipei）
 - 受測版本：v2.2.2（commit `b87585f`，https://inteljack.github.io/office-stress-game/?v=222 ）
-- 修復後版本：v2.2.3（見「發現的 Bug」；修復後全測重跑）
+- 修復後版本：v2.2.3（見「發現的 Bug」；修復後全測重跑）；v2.2.4（2026-12-18）修 B4 慶祝台詞優先權
 - 環境：headless Chromium（chrome-headless-shell 159，SwiftShader 軟體 WebGL）、Puppeteer-core 驅動真實 DOM/pointer 事件；主視口 412×915 手機直式，另測 360×740、320×640、768×1024、915×412 橫式
 - 方法說明：沙箱瀏覽器無網路，測試頁內嵌同一份 Three.js r128 與 localStorage shim，其餘為原版 index.html 原始碼；線上版另以 HTTP 驗證 title/版本。音效以靜音 headless 驗證程式路徑（見未驗證項）。
 - 結果總計：v2.2.2 首輪 100/106 通過（6 項失敗分析見下）；修復後 v2.2.3 重跑 **106/106 全通過**，零 page/console error。
@@ -14,7 +14,7 @@
 | B1 | P2 | 捏娃娃預覽 bob 動畫失效：CSS `#previewChar svg{...;}animation:bob...}` 多一個 `}`，animation 宣告被丟棄 | computed animationName = `none` | 已修（v2.2.3），重測 animationName=`bob` |
 | B2 | P2 | 淋濕水滴不動且排成一列在頭頂：`.drip` 樣式只定義在 `#statusFx .drip`，但水滴 span 建在 `#wetFx` 內，無定位/動畫 | 截圖 08-water-wet.png 頭頂一排靜止水滴 | 已修（選擇器加 `#wetFx .drip`），重測通過 |
 | B3 | P3 | 印記包含量測 inside=1.006（橢圓方程，1=邊界）：dataset 只存小數 1 位造成的捨入，視覺上印記完整在臉內（截圖 12） | 7 個邊緣命中量測 | 不修程式；量測容差改 1.01 並註記。真機若見掛出再回報 |
-| B4 | P3 | 解壓值滿 100 的慶祝台詞可能被延遲 650ms 的眼鏡破裂台詞覆蓋（兩者同 tick 觸發時） | 首輪測試 bubble 顯示眼鏡台詞而非慶祝 | 未修（純台詞競態，不影響計分）；列入已知小問題 |
+| B4 | P3 | 解壓值滿 100 的慶祝台詞可能被延遲 650ms 的眼鏡破裂台詞覆蓋（兩者同 tick 觸發時） | 首輪測試 bubble 顯示眼鏡台詞而非慶祝 | 已修（v2.2.4）：慶祝台詞設 2.2 秒優先權，三處眼鏡破裂台詞改低優先（say(t,true)）；競態模擬兩種排程順序皆顯示慶祝台詞，無慶祝時眼鏡台詞照常 |
 
 首輪其餘失敗（3D canvas、火冰相遇、fallback、fps、印記尺寸）經隔離重測確認為測試環境因素：SwiftShader 旗標、3.6 秒狀態在慢速軟體渲染下先到期、座標點擊未送達、印記先淡出；修正 harness 後全數通過，非遊戲 bug。
 
