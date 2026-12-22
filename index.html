@@ -150,6 +150,15 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
 .anim-shiver{animation:shiver .5s linear infinite}
 @keyframes shiver{0%,100%{transform:translateX(-50.7%)}50%{transform:translateX(-49.3%)}}
 .tool svg,.weaponfly svg,#weaponCursor svg{width:1.15em;height:1.15em;vertical-align:-0.22em}
+#snowFx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+#snowFx.on{display:block}
+#snowFx i{position:absolute;top:-4%;color:#fff;font-style:normal;text-shadow:0 1px 3px rgba(90,130,180,.65);animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translate(0,-4vh) rotate(0)}50%{transform:translate(14px,52vh) rotate(160deg)}100%{transform:translate(-10px,108vh) rotate(320deg)}}
+#snowMeter{position:absolute;left:10px;top:10px;z-index:6;background:rgba(255,255,255,.88);border:2.5px solid #2b2340;border-radius:999px;padding:4px 11px;font-weight:900;font-size:13px;display:none}
+#snowMeter.on{display:block}
+#snowmanFx{position:absolute;inset:-4% -10%;z-index:5;pointer-events:none;display:none}
+#snowmanFx.on{display:block;animation:snowmanbob 1.6s ease-in-out infinite}
+@keyframes snowmanbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 </style>
 </head>
 <body>
@@ -181,13 +190,25 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
     <div class="tabs" id="sceneTabs"></div>
     <div class="stage" id="stage">
       <div id="gl"></div>
-      <div class="props" id="props"></div>
+      <div class="props" id="props"></div><div id="snowFx"></div><div id="snowMeter">❄️ 積雪 0/8</div>
       <div class="ground"></div>
       <div class="charshadow"></div>
       <div class="bubble" id="bubble">嗨…你、你要幹嘛？🥺</div>
       <div class="shout hidden" id="shout"></div>
       <div id="chairLayer"><svg viewBox="0 0 300 372" style="width:100%;height:100%;overflow:visible"><rect x="82" y="118" width="136" height="150" rx="30" fill="#44546a"/><rect x="96" y="132" width="108" height="122" rx="22" fill="#55677e"/><rect x="72" y="262" width="156" height="30" rx="14" fill="#37455a"/><rect x="143" y="292" width="14" height="44" fill="#8a97a3"/><path d="M150 336 L104 356 M150 336 L196 356 M150 336 L150 358" stroke="#8a97a3" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="360" r="11" fill="#2f3542"/><circle cx="200" cy="360" r="11" fill="#2f3542"/><circle cx="150" cy="362" r="11" fill="#2f3542"/></svg></div>
-      <div id="charWrap" title="點不同部位，或滑動甩巴掌"><div id="charBox"></div><div id="marks"></div><div id="statusFx"></div></div>
+      <div id="charWrap" title="點不同部位，或滑動甩巴掌"><div id="charBox"></div><div id="marks"></div><div id="statusFx"></div><div id="snowmanFx"><svg viewBox="0 0 300 372" style="width:100%;height:100%;overflow:visible">
+<path d="M92 232 L34 188 M52 204 L40 178 M58 212 L34 210" stroke="#7a4a2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M208 232 L266 188 M248 204 L260 178 M242 212 L266 210" stroke="#7a4a2b" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="150" cy="302" r="66" fill="#ffffff" stroke="#c7d8ea" stroke-width="5"/>
+<circle cx="150" cy="222" r="50" fill="#ffffff" stroke="#c7d8ea" stroke-width="5"/>
+<circle cx="150" cy="140" r="42" fill="#ffffff" stroke="#c7d8ea" stroke-width="5"/>
+<rect x="104" y="168" width="92" height="24" rx="12" fill="#c0392b"/><rect x="176" y="182" width="24" height="58" rx="10" fill="#c0392b"/><rect x="176" y="222" width="24" height="10" fill="#f2c14e"/>
+<circle cx="134" cy="132" r="6" fill="#2b2340"/><circle cx="166" cy="132" r="6" fill="#2b2340"/>
+<path d="M150 142 L196 152 L150 160 Z" fill="#f07d2b" stroke="#d96a1e" stroke-width="3"/>
+<path d="M132 162 Q150 174 168 162" fill="none" stroke="#2b2340" stroke-width="4" stroke-linecap="round"/>
+<circle cx="150" cy="212" r="7" fill="#2b2340"/><circle cx="150" cy="242" r="7" fill="#2b2340"/><circle cx="150" cy="298" r="7" fill="#2b2340"/>
+<ellipse cx="122" cy="112" rx="10" ry="6" fill="#ffb3c2" opacity=".8"/><ellipse cx="178" cy="112" rx="10" ry="6" fill="#ffb3c2" opacity=".8"/>
+</svg></div></div>
       <div id="deskLayer"><span style="left:12%">⌨️</span><span style="right:10%">☕</span><span style="left:44%">🖱️</span></div>
       <canvas id="trail"></canvas>
       <div id="weaponCursor">🖐️</div>
@@ -373,6 +394,11 @@ const SCENES=[
   {icon:'🎁',label:'禮物盒驚喜',sub:'打開噴出彩帶',anim:'anim-bounce',expr:'happy',p:['🎁','🎉','⭐'],snd:'fanfare',lines:['哇！是禮物！…咦，怎麼是加班通知？','彩帶噴我滿臉啦！','謝謝聖誕老人…大概吧？']},
   {icon:'✨',label:'聖誕燈纏身',sub:'閃閃發亮動不了',anim:'anim-wobble',expr:'squeeze',p:['✨','🔴','🟢'],snd:'tickle',lines:['我、我變成聖誕樹了啦！','好癢！燈泡在搔我癢！','誰來把我插頭拔掉…啊不對']},
   {icon:'☕',label:'熱可可潑灑',sub:'整杯灑在毛衣上',anim:'anim-jump',expr:'shock',p:['☕','🍫','💦'],snd:'splash',lines:['哇！熱可可！我的聖誕毛衣！','棉花糖黏在臉上了啦！','這杯…本來是給我的嗎？🥺']} ]},
+ {id:'snowfield',label:'❄️ 雪地',bg:'linear-gradient(180deg,#a8c8ec,#eaf4ff 55%,#ffffff)',props:[['🌲',4,10],['☃️',82,16],['🛷',6,62],['🌲',86,58]],actions:[
+  {icon:'⚪',label:'雪球連丟',sub:'啪！積雪越來越厚',anim:'anim-shake',expr:'shock',p:['❄️','⚪','💥'],snd:'ice',lines:['好冰！雪球塞進領口了！','我快被雪埋住了啦！','這是雪仗還是雪崩啊？！']},
+  {icon:'☃️',label:'堆雪人夥伴',sub:'堆一隻陪它站崗',anim:'anim-bounce',expr:'happy',p:['☃️','❄️','⭐'],snd:'fanfare',lines:['雪人朋友！你也來加班嗎？','它都不說話…跟老闆一樣','我們兩個一起罰站吧🥺']},
+  {icon:'🌀',label:'雪地打滾',sub:'滾成一顆雪球',anim:'anim-spin',expr:'dizzy',p:['❄️','🌀','⚪'],snd:'spin',lines:['滾滾滾…我變雪球了！','頭暈…雪都進耳朵了','停不下來啦～～']},
+  {icon:'🧊',label:'冰湖滑倒',sub:'咻——啪嘰',anim:'anim-falloff',expr:'shock',p:['🧊','💥','⭐'],snd:'thump',lines:['咻——啪嘰！屁股好冰！','我滑出三公尺遠！','這冰面也太滑了吧！']} ]},
 ];
 function scene(){return SCENES.find(s=>s.id===sceneId)}
 function renderScene(){
@@ -388,6 +414,10 @@ function renderScene(){
   document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{sceneId=b.dataset.scene;renderScene();say(pick(['換場景了…我有不好的預感🥺','這裡…你又想幹嘛？','好吧，來吧，我準備好了（抖）']));setExpr('beg',1200);});
   $('#actions').innerHTML=sc.actions.map((a,i)=>`<button class="act" data-act="${i}">${a.icon} ${a.label}<small>${a.sub}</small></button>`).join('');
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>doAction(sc.actions[+b.dataset.act]));
+  const snowy=(sceneId==='snowfield'||sceneId==='christmas');
+  const sfx=$('#snowFx');sfx.classList.toggle('on',snowy);
+  if(snowy&&!sfx.children.length)sfx.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i%4)*5}px;animation-duration:${3.4+(i%7)*0.55}s;animation-delay:${-(i%13)*0.42}s;opacity:${0.55+(i%5)*0.1}">❄</i>`).join('');
+  updateSnowMeter();
   buildScene3D(sceneId);
 }
 
@@ -432,6 +462,7 @@ function doAction(a){
   if(/冰塊雨/.test(a.label))setStatus('freeze');
   if(/潑一桶水|水槍連射|泡泡浴|咖啡潑灑/.test(a.label)){if(/水槍/.test(a.label))sprayWater(tx,ty);setWet();}
   if(/打巴掌/.test(a.label))addMark(tx,ty,'red',part);
+  if(/雪球/.test(a.label))addSnow(2);
   if(['face','forehead','nose'].includes(part)&&/打巴掌|紙團|彈額頭/.test(a.label)&&breakGlasses())
     setTimeout(()=>say('我的眼鏡！鏡片裂開了啦！',true),650);
   if(/抽走椅子/.test(a.label))setTimeout(()=>knockOffChair(),250);
@@ -443,6 +474,8 @@ function doAction(a){
 let toolId='slap';
 const PILLOW_SVG='<svg viewBox="0 0 64 64"><path d="M10 16 Q6 8 15 12 Q32 6 49 12 Q58 8 54 16 Q60 32 54 48 Q58 56 49 52 Q32 58 15 52 Q6 56 10 48 Q4 32 10 16 Z" fill="#fdfaff" stroke="#2b2340" stroke-width="3.5"/><path d="M16 20 Q32 15 48 20 M16 44 Q32 49 48 44" fill="none" stroke="#c9b8e8" stroke-width="3" stroke-linecap="round"/></svg>';
 const MACE_SVG='<svg viewBox="0 0 64 64"><rect x="28" y="34" width="8" height="26" rx="4" transform="rotate(24 32 47)" fill="#a9744f" stroke="#2b2340" stroke-width="3"/><g fill="#8a93a3" stroke="#2b2340" stroke-width="2.6"><circle cx="30" cy="24" r="15" fill="#6e7a8a"/><path d="M30 2 L35 14 L25 14 Z"/><path d="M10 12 L20 18 L13 26 Z"/><path d="M50 12 L40 18 L47 26 Z"/><path d="M6 32 L18 32 L13 41 Z"/><path d="M54 32 L42 32 L47 41 Z"/></g><circle cx="25" cy="19" r="4" fill="#aeb9c6"/></svg>';
+const CANE_SVG='<svg viewBox="0 0 64 64"><path d="M40 58 L40 22 Q40 8 28 8 Q16 8 16 20" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/><path d="M40 58 L40 22 Q40 8 28 8 Q16 8 16 20" fill="none" stroke="#e2543e" stroke-width="13" stroke-linecap="round" stroke-dasharray="9 11"/><path d="M40 58 L40 22 Q40 8 28 8 Q16 8 16 20" fill="none" stroke="#2b2340" stroke-width="15.5" stroke-linecap="round" opacity="0.14"/></svg>';
+const SNOWBALL_SVG='<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#ffffff" stroke="#a9c6e4" stroke-width="4"/><ellipse cx="24" cy="26" rx="8" ry="5" fill="#eaf4ff"/><path d="M18 44 Q32 52 47 43" fill="none" stroke="#c7d8ea" stroke-width="3.5" stroke-linecap="round"/></svg>';
 const TOOLS=[
  {id:'slap',icon:'🖐️',label:'巴掌',snd:'slap',expr:'squeeze',p:['💥','⭐','🖐️']},
  {id:'poke',icon:'👉',label:'戳戳',snd:'poke',expr:'shock',p:['👉','⭐','💢']},
@@ -455,6 +488,9 @@ const TOOLS=[
  {id:'mace',icon:MACE_SVG,label:'狼牙棒',snd:'boing',expr:'dizzy',p:['⭐','💫','💥']},
  {id:'fire',icon:'🔥',label:'火燒',snd:'fire',expr:'hot',p:['🔥','💨','✨']},
  {id:'freeze',icon:'❄️',label:'冰凍',snd:'ice',expr:'squeeze',p:['❄️','🧊','✨']},
+ {id:'cane',icon:CANE_SVG,label:'拐杖糖',snd:'boing',expr:'dizzy',p:['🍬','⭐','✨']},
+ {id:'candy',icon:'🍬',label:'糖果',snd:'poke',expr:'happy',p:['🍬','🍭','✨']},
+ {id:'snowball',icon:SNOWBALL_SVG,label:'雪球',snd:'ice',expr:'shock',p:['❄️','⚪','💦']},
 ];
 const tool=()=>TOOLS.find(t=>t.id===toolId);
 function renderTools(){
@@ -495,6 +531,38 @@ function flyWeapon(icon,tx,ty){
 }
 function playAnim(anim){const box=$('#charWrap');box.classList.remove(...box.className.split(' ').filter(c=>c.startsWith('anim-')));void box.offsetWidth;box.classList.add(anim);}
 const FEATHER_LINES=['哈哈哈不要啦！好癢好痛苦！','哈哈哈我躲！我躲還不行嗎！','笑到肚子痛了啦哈哈哈！','救命啊哈哈哈，停不下來！'];
+/* ---------- 積雪變雪人：8 顆雪球（積雪每 4 秒退 1）→ 雪人 8 秒融化 ---------- */
+let snowHits=0,snowDecayTimer=null,snowmanUntil=0,snowmanTimer=null;
+function updateSnowMeter(){
+  const m=$('#snowMeter');if(!m)return;
+  const active=Date.now()<snowmanUntil;
+  m.classList.toggle('on',snowHits>0||active);
+  m.textContent=active?'☃️ 雪人模式！':`❄️ 積雪 ${snowHits}/8`;
+}
+function addSnow(n=1){
+  if(Date.now()<snowmanUntil){snowmanUntil=Math.min(Date.now()+8000,snowmanUntil+1200);updateSnowMeter();return;}
+  snowHits=Math.min(8,snowHits+n);updateSnowMeter();
+  clearInterval(snowDecayTimer);
+  snowDecayTimer=setInterval(()=>{if(Date.now()<snowmanUntil)return;snowHits=Math.max(0,snowHits-1);updateSnowMeter();if(!snowHits)clearInterval(snowDecayTimer);},4000);
+  if(snowHits>=8){
+    snowmanUntil=Date.now()+8000;snowHits=0;
+    $('#snowmanFx').classList.add('on');$('#charBox').style.opacity='0.12';
+    celebrateUntil=Date.now()+2200;
+    say('☃️ 我變成雪人了！胡蘿蔔鼻子、樹枝手…不要把我融化啦！');
+    setExpr('shock',2000);particles(['❄️','☃️','⭐','🥕'],26);snd('fanfare');addStress(10);
+    if(navigator.vibrate)navigator.vibrate([40,60,40,60,80]);
+    clearTimeout(snowmanTimer);
+    snowmanTimer=setTimeout(()=>{
+      $('#snowmanFx').classList.remove('on');$('#charBox').style.opacity='';
+      snowmanUntil=0;updateSnowMeter();setWet();
+      say(pick(['融化了…我回來了，濕答答的💧','雪人退場，娃娃回歸！','呼…差點變成一灘水']));
+      particles(['💧','❄️','✨'],16);playAnim('anim-shake');
+    },8000);
+    updateSnowMeter();
+  }else if(snowHits>=5){
+    setTimeout(()=>say(`❄️ 積雪 ${snowHits}/8…我快變雪人了啦！`,true),350);
+  }
+}
 function hitPart(partId,x,y,tl,power=7){
   const part=PARTS[partId]||PARTS.body;
   flyWeapon(tl.icon,x,y);hitMark(x,y,'💥');
@@ -505,14 +573,20 @@ function hitPart(partId,x,y,tl,power=7){
   }
   playAnim(tl.id==='foot'?'anim-fly':part.anim);
   if(tl.id==='foot'){$('#charWrap').style.setProperty('--flyx','95px');$('#charWrap').style.setProperty('--flyy','-70px');$('#charWrap').style.setProperty('--flyr','20deg');}
-  setExpr(['chili','water','fire','freeze'].includes(tl.id)?tl.expr:part.expr,1500);
+  setExpr(['chili','water','fire','freeze','cane','candy','snowball'].includes(tl.id)?tl.expr:part.expr,1500);
   say(tl.id==='foot'?pick(['哇啊！被踹飛了！','這一腳…是無影腳嗎？！','我飛出會議室了啦！']):
       tl.id==='mace'?pick(['咚！星星…好多星星…','這狼牙棒是泡棉的吧？好暈…','頭上長包了啦！']):
+      tl.id==='cane'?pick(['咚！薄荷味的星星在轉圈圈…','拐杖糖敲頭，聖誕老人會生氣的！','好暈…嘴巴還有涼涼的味道🍬']):
+      tl.id==='candy'?pick(['黏黏的！糖果黏在臉上了啦！','好甜…咦，這是獎勵還是攻擊？','糖果雨！我投降，我吃還不行嗎🍬']):
+      tl.id==='snowball'?pick(['啪！雪球炸開了，好冰好冰！','冷冷冷，雪進到領口了！','牙齒在打鼓…咯咯咯…']):
       pick(part.lines));
   particles(tl.p,12);snd(tl.snd);squeak(part.pitch);addStress(tl.id==='foot'?power+2:power);
   if(tl.id==='fire')setStatus('burn');
   if(tl.id==='freeze')setStatus('freeze');
   if(tl.id==='water'){sprayWater(x,y);setWet();say(pick(['哇！全濕了！頭髮都塌了！','滋滋滋…我變落湯雞了！','眼鏡上都是水啦！']));}
+  if(tl.id==='cane')addMark(x,y,'bruise',partId);
+  if(tl.id==='snowball'){playAnim('anim-shiver');setTimeout(()=>playAnim(part.anim),650);particles(['❄️','💦','⚪'],16);addSnow(1);}
+  if(tl.id==='candy')particles(['🍬','🍭','✨'],16);
   if(tl.id==='slap')addMark(x,y,'red',partId);
   if(['foot','hammer','mace'].includes(tl.id))addMark(x,y,'bruise',partId);
   if(['face','forehead','nose'].includes(partId)&&['slap','foot','hammer','mace','poke'].includes(tl.id)&&breakGlasses())
@@ -685,7 +759,8 @@ function swipeAttack(dx,dy,speed,x,y){
       pick(['嗚哇！甩巴掌也太順手了吧！','臉…臉飛到旁邊去了…','好暈…星星好多…']));
   particles(['🖐️','💨','⭐','💫'],16);snd('whoosh');setTimeout(()=>{snd('slap');squeak(1020);},70);
   addStress(power);if(navigator.vibrate)navigator.vibrate([30,40,60]);
-  {const r=charRect();addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'?'bruise':'red',partAt((x-r.left)/r.w,(y-r.top)/r.h));}
+  {const r=charRect();addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'||tl.id==='cane'?'bruise':'red',partAt((x-r.left)/r.w,(y-r.top)/r.h));}
+  if(tl.id==='snowball')addSnow(1);
   if(speed>620&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！',true),650);
   if(speed>560)setTimeout(()=>knockOffChair(),380);
 }
@@ -858,6 +933,7 @@ function buildScene3D(id){
       clinic:{wall:0xeaf5ec,floor:'tile',accent:0x37b08a,sky:['#d8f3e2','#f6fff9']},
       cubicle:{wall:0xe8eef5,floor:'wood',accent:0x4a7dd4,sky:['#bfe3ff','#eaf7ff']},
       christmas:{wall:0xf3e2cf,floor:'wood',accent:0xc0392b,sky:['#16283f','#3d5a80']},
+      snowfield:{wall:0xbcd6f2,floor:'snow',accent:0x4a7dd4,sky:['#a8c8ec','#eaf4ff']},
     }[id]||{};
     scene3d.background=new THREE.Color(PAL.wall);
     scene3d.fog=new THREE.Fog(PAL.wall,11,24);
@@ -876,6 +952,7 @@ function buildScene3D(id){
       if(PAL.floor==='wood'){g.fillStyle='#c99a68';g.fillRect(0,0,w,h);for(let i=0;i<8;i++){g.fillStyle=i%2?'#bd8f5e':'#d2a572';g.fillRect(0,i*64,w,62);g.fillStyle='rgba(90,55,25,.35)';for(let j=0;j<26;j++)g.fillRect(Math.random()*w,i*64+8+Math.random()*46,30+Math.random()*70,2);}}
       else if(PAL.floor==='deck'){g.fillStyle='#b98a5f';g.fillRect(0,0,w,h);for(let i=0;i<6;i++){g.fillStyle=i%2?'#a87c52':'#c39468';g.fillRect(i*86,0,82,h);}}
       else if(PAL.floor==='mat'){g.fillStyle='#6b5b95';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}}
+      else if(PAL.floor==='snow'){g.fillStyle='#f4f9ff';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=i%3?'rgba(255,255,255,.9)':'rgba(170,200,235,.5)';g.fillRect(Math.random()*w,Math.random()*h,3,3);}for(let i=0;i<10;i++){g.fillStyle='rgba(190,215,245,.35)';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,40+Math.random()*60,14+Math.random()*18,0,0,7);g.fill();}}
       else{g.fillStyle='#eef3f2';g.fillRect(0,0,w,h);g.strokeStyle='#c4d4d0';g.lineWidth=4;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}g.fillStyle='rgba(120,160,155,.16)';g.fillRect(0,0,128,128);g.fillRect(256,256,128,128);}
     });
     floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(3,3);
@@ -896,7 +973,7 @@ function buildScene3D(id){
     // 海報/白板（右）
     const posterTex=canvasTex(320,400,(g,w,h)=>{
       g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
-      const titles={office:'Q3 業績',water:'茶水間公約',hot:'高溫警報',clinic:'健康守則',cubicle:'待辦清單',christmas:'聖誕派對'};
+      const titles={office:'Q3 業績',water:'茶水間公約',hot:'高溫警報',clinic:'健康守則',cubicle:'待辦清單',christmas:'聖誕派對',snowfield:'雪地警報'};
       g.fillStyle='#2b2340';g.font='bold 40px sans-serif';g.fillText(titles[id]||'',28,58);
       if(id==='office'){const cols=['#4a7dd4','#37b08a','#f2a541','#e2543e'];cols.forEach((c,i)=>{g.fillStyle=c;const bh=70+i*48;g.fillRect(42+i*66,h-50-bh,44,bh);});g.strokeStyle='#999';g.beginPath();g.moveTo(28,h-50);g.lineTo(w-24,h-50);g.stroke();}
       else if(id==='clinic'){g.fillStyle='#e2543e';g.fillRect(w/2-26,110,52,160);g.fillRect(w/2-80,164,160,52);g.fillStyle='#555';g.font='26px sans-serif';g.fillText('多喝水・早休息',72,340);}
@@ -989,6 +1066,22 @@ function buildScene3D(id){
       plant(4.7,-0.9,0.8);
       const blink=box(-0.62,2.32,-2.78,0.09,0.09,0.04,0x7be0c3);
       animators3d.push(t=>{blink.material.emissive=new THREE.Color(Math.sin(t*4)>0?0x2ecc71:0x14532d);});
+    }else if(id==='snowfield'){
+      // 雪丘＋松樹＋雪人＋飄雪
+      [[-3.6,-2.6,2.2],[3.8,-2.7,2.6],[0,-3.1,3.2]].forEach(([x,z,r])=>{const h=sph(x,-r*0.72,z,r,0xffffff);h.scale.y=0.55;});
+      const pine=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);scene3d.add(g);cyl(0,0.4*s,0,0.09*s,0.13*s,0.8*s,0x6b4a2f,g);[[1.0,1.15],[0.78,1.8],[0.52,2.4]].forEach(([r,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r*s,1.35*s,16),M(0x2e6b4f,0.9));c.position.set(0,y*s,0);c.castShadow=true;g.add(c);const cap=new THREE.Mesh(new THREE.ConeGeometry(r*s*0.55,0.6*s,16),M(0xffffff,0.7));cap.position.set(0,(y+0.42)*s,0);g.add(cap);});};
+      pine(-4.2,-2.2,1.15);pine(-3.1,-2.9,0.85);pine(4.3,-2.3,1.25);pine(3.2,-3.0,0.8);
+      const sm=new THREE.Group();sm.position.set(2.55,0,-1.5);scene3d.add(sm);
+      sph(0,0.52,0,0.55,0xffffff,sm);sph(0,1.32,0,0.42,0xffffff,sm);sph(0,1.95,0,0.32,0xffffff,sm);
+      const nose=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.42,10),M(0xf07d2b,0.7));nose.rotation.x=Math.PI/2;nose.position.set(0,1.95,0.42);sm.add(nose);
+      sph(-0.11,2.05,0.28,0.045,0x2b2340,sm);sph(0.11,2.05,0.28,0.045,0x2b2340,sm);
+      const scarf=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.1,10,22),M(0xc0392b,0.85));scarf.rotation.x=Math.PI/2;scarf.position.set(0,1.68,0);sm.add(scarf);
+      box(-3.4,0.28,-1.3,1.7,0.1,0.62,0xc0392b,0.35);box(-3.4,0.42,-1.3,1.5,0.08,0.5,0x8a5a33,0.35);
+      const snowGeo=new THREE.BufferGeometry();const snowPos=new Float32Array(320*3);
+      for(let i=0;i<320;i++){snowPos[i*3]=-5.5+Math.random()*11;snowPos[i*3+1]=Math.random()*5;snowPos[i*3+2]=-3+Math.random()*4.5;}
+      snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+      const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.075,transparent:true,opacity:0.95}));scene3d.add(snow);
+      animators3d.push(t=>{const pos=snow.geometry.attributes.position;for(let i=0;i<320;i++){let y=pos.getY(i)-0.008;if(y<0.05)y=5;pos.setY(i,y);pos.setX(i,pos.getX(i)+Math.sin(t*1.7+i)*0.002);}pos.needsUpdate=true;});
     }else if(id==='christmas'){
       // 聖誕樹（右）: 三層圓錐＋彩球＋星星，彩球呼吸閃爍
       const tree=new THREE.Group();tree.position.set(3.55,0,-2.35);scene3d.add(tree);
