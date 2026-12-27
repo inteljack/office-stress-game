@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.4.0 跨年限定</title>
+<title>辦公室舒壓娃娃 v2.4.1 跨年限定</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -221,7 +221,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.0 跨年限定</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.1 跨年限定</div>
   </section>
 </div>
 
@@ -389,7 +389,7 @@ const SCENES=[
   {icon:'📄',label:'紙團砸頭',sub:'隔壁飛來的紙團',anim:'anim-shake',expr:'squeeze',p:['📄','💥','⭐'],snd:'paper',lines:['誰丟的紙團啦！','上面寫著…加班通知？！','頭被砸出靈感了…']},
   {icon:'☕',label:'咖啡潑灑',sub:'整杯灑在身上',anim:'anim-shake',expr:'shock',p:['☕','💧','💦'],snd:'splash',lines:['哇！咖啡！我的白襯衫！','濕透了啦，黏黏的…','這杯是冰的…還好是冰的…']},
   {icon:'📌',label:'圖釘放椅子',sub:'坐下去跳起來',anim:'anim-jump',expr:'shock',p:['📌','⭐','💥'],snd:'poke',lines:['嗷！！屁股有圖釘！','我跳到隔板上面了！','誰放的啦，站出來！']} ]},
- {id:'christmas',label:'🎄 聖誕派對',bg:'linear-gradient(180deg,#1e3a5f,#7f1d3a 70%,#fef3c7)',props:[['🎄',4,8],['⭐',82,6],['🎁',84,56],['🦌',5,58],['🧦',17,9],['🧦',68,11],['🧝',89,33],['🧝',7,33],['🍬',22,66],['🔔',66,68],['🎀',45,6]],actions:[
+ {id:'christmas',label:'🎄 聖誕派對',bg:'linear-gradient(180deg,#4a2c1a,#7a4a28 55%,#a8703c)',props:[['🎄',80,10],['⭐',86,4],['🔥',8,52],['🪵',16,64],['🧦',10,30],['🧦',22,30],['🧦',34,30],['🧝',90,44],['🧝',4,36],['🕯️',70,66],['🎁',62,70],['🎀',45,6]],actions:[
   {icon:'☃️',label:'雪球連發',sub:'啪啪啪，雪花四濺',anim:'anim-shake',expr:'shock',p:['❄️','☃️','💥'],snd:'ice',lines:['好冰好冰！雪進到領口了啦！','我變成雪人了…胡蘿蔔鼻子呢？','這是辦公室雪仗嗎？！']},
   {icon:'🎁',label:'禮物盒驚喜',sub:'打開噴出彩帶',anim:'anim-bounce',expr:'happy',p:['🎁','🎉','⭐'],snd:'fanfare',lines:['哇！是禮物！…咦，怎麼是加班通知？','彩帶噴我滿臉啦！','謝謝聖誕老人…大概吧？']},
   {icon:'✨',label:'聖誕燈纏身',sub:'閃閃發亮動不了',anim:'anim-wobble',expr:'squeeze',p:['✨','🔴','🟢'],snd:'tickle',lines:['我、我變成聖誕樹了啦！','好癢！燈泡在搔我癢！','誰來把我插頭拔掉…啊不對']},
@@ -399,7 +399,7 @@ const SCENES=[
   {icon:'☃️',label:'堆雪人夥伴',sub:'堆一隻陪它站崗',anim:'anim-bounce',expr:'happy',p:['☃️','❄️','⭐'],snd:'fanfare',lines:['雪人朋友！你也來加班嗎？','它都不說話…跟老闆一樣','我們兩個一起罰站吧🥺']},
   {icon:'🌀',label:'雪地打滾',sub:'滾成一顆雪球',anim:'anim-spin',expr:'dizzy',p:['❄️','🌀','⚪'],snd:'spin',lines:['滾滾滾…我變雪球了！','頭暈…雪都進耳朵了','停不下來啦～～']},
   {icon:'🧊',label:'冰湖滑倒',sub:'咻——啪嘰',anim:'anim-falloff',expr:'shock',p:['🧊','💥','⭐'],snd:'thump',lines:['咻——啪嘰！屁股好冰！','我滑出三公尺遠！','這冰面也太滑了吧！']} ]},
- {id:'newyear',label:'🎆 跨年倒數',bg:'linear-gradient(180deg,#101736,#3b2a63 55%,#7c3a5e)',props:[['🎆',4,6],['🌙',84,6],['🎈',5,56],['🥳',85,58],['🏙️',42,8],['🎇',24,14],['🎇',66,12],['✨',14,38],['✨',78,40]],actions:[
+ {id:'newyear',label:'🎆 跨年倒數',bg:'linear-gradient(180deg,#101736,#3b2a63 55%,#7c3a5e)',props:[['🍸',6,58],['🪩',46,5],['🎆',84,8],['🏙️',72,34],['🍾',14,34],['🎈',90,52],['✨',24,14],['✨',66,14],['🔦',4,20],['🔦',92,22]],actions:[
   {icon:'🎆',label:'煙火齊放',sub:'砰砰砰，天空開花',anim:'anim-jump',expr:'shock',p:['🎆','✨','⭐'],snd:'fanfare',lines:['哇啊！煙火在我頭上開花啦！','耳朵嗡嗡嗡…好漂亮喔','新年快樂！…我先躲一下🥺']},
   {icon:'⏰',label:'倒數十秒',sub:'十、九、八…',anim:'anim-shake',expr:'dizzy',p:['⏰','🔢','🎉'],snd:'tickle',lines:['十、九、八…我還沒準備好！','倒數完會發生什麼事？！','三、二、一…哇啊啊！']},
   {icon:'🎊',label:'紙屑雨',sub:'彩帶紙屑淹到頭頂',anim:'anim-bounce',expr:'happy',p:['🎊','🎉','✨'],snd:'paper',lines:['紙屑進到眼睛裡啦！','我變成跨年禮物了…','頭髮裡全是彩帶，救命']},
@@ -419,7 +419,7 @@ function renderScene(){
   document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{sceneId=b.dataset.scene;renderScene();say(pick(['換場景了…我有不好的預感🥺','這裡…你又想幹嘛？','好吧，來吧，我準備好了（抖）']));setExpr('beg',1200);});
   $('#actions').innerHTML=sc.actions.map((a,i)=>`<button class="act" data-act="${i}">${a.icon} ${a.label}<small>${a.sub}</small></button>`).join('');
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>doAction(sc.actions[+b.dataset.act]));
-  const snowy=(sceneId==='snowfield'||sceneId==='christmas');
+  const snowy=(sceneId==='snowfield');
   const sfx=$('#snowFx');sfx.classList.toggle('on',snowy);
   if(snowy&&!sfx.children.length)sfx.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${11+(i%4)*5}px;animation-duration:${3.4+(i%7)*0.55}s;animation-delay:${-(i%13)*0.42}s;opacity:${0.55+(i%5)*0.1}">❄</i>`).join('');
   updateSnowMeter();
@@ -937,9 +937,9 @@ function buildScene3D(id){
       hot:{wall:0xf7e3c8,floor:'deck',accent:0xe2543e,sky:['#ffd98a','#fff3d6']},
       clinic:{wall:0xeaf5ec,floor:'tile',accent:0x37b08a,sky:['#d8f3e2','#f6fff9']},
       cubicle:{wall:0xe8eef5,floor:'wood',accent:0x4a7dd4,sky:['#bfe3ff','#eaf7ff']},
-      christmas:{wall:0xf3e2cf,floor:'wood',accent:0xc0392b,sky:['#16283f','#3d5a80']},
+      christmas:{wall:0xcfa87e,floor:'wood',accent:0xc0392b,sky:['#16283f','#3d5a80']},
       snowfield:{wall:0xbcd6f2,floor:'snow',accent:0x4a7dd4,sky:['#a8c8ec','#eaf4ff']},
-      newyear:{wall:0x232a52,floor:'wood',accent:0xf2c14e,sky:['#101736','#3b2a63']},
+      newyear:{wall:0x141c3d,floor:'stone',accent:0xf2c14e,sky:['#101736','#3b2a63']},
     }[id]||{};
     scene3d.background=new THREE.Color(PAL.wall);
     scene3d.fog=new THREE.Fog(PAL.wall,11,24);
@@ -948,34 +948,35 @@ function buildScene3D(id){
     const cyl=(x,y,z,r1,r2,h,c,parent=scene3d)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),M(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
     const sph=(x,y,z,r,c,parent=scene3d)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,22,16),M(c,0.6));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;};
     // 燈光
-    scene3d.add(new THREE.HemisphereLight(0xffffff,0x9a8a7a,0.85));
-    const sun=new THREE.DirectionalLight(0xfff2dd,1.05);sun.position.set(4.5,6.5,4);sun.castShadow=true;
+    scene3d.add(id==='christmas'?new THREE.HemisphereLight(0xffd9a8,0x5a3420,0.28):id==='newyear'?new THREE.HemisphereLight(0x8fa8e8,0x2a2140,0.42):new THREE.HemisphereLight(0xffffff,0x9a8a7a,0.85));
+    const sun=new THREE.DirectionalLight(id==='christmas'?0xffb36b:0xfff2dd,id==='christmas'?0.16:id==='newyear'?0.22:1.05);sun.position.set(4.5,6.5,4);sun.castShadow=true;
     sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-4;
     scene3d.add(sun);
-    const warm=new THREE.PointLight(0xffe6c4,0.45,14);warm.position.set(0,3.6,2.5);scene3d.add(warm);
+    const warm=new THREE.PointLight(0xffe6c4,id==='christmas'?0.55:id==='newyear'?0.3:0.45,14);warm.position.set(0,3.6,2.5);scene3d.add(warm);
     // 地板
     const floorTex=canvasTex(512,512,(g,w,h)=>{
       if(PAL.floor==='wood'){g.fillStyle='#c99a68';g.fillRect(0,0,w,h);for(let i=0;i<8;i++){g.fillStyle=i%2?'#bd8f5e':'#d2a572';g.fillRect(0,i*64,w,62);g.fillStyle='rgba(90,55,25,.35)';for(let j=0;j<26;j++)g.fillRect(Math.random()*w,i*64+8+Math.random()*46,30+Math.random()*70,2);}}
       else if(PAL.floor==='deck'){g.fillStyle='#b98a5f';g.fillRect(0,0,w,h);for(let i=0;i<6;i++){g.fillStyle=i%2?'#a87c52':'#c39468';g.fillRect(i*86,0,82,h);}}
       else if(PAL.floor==='mat'){g.fillStyle='#6b5b95';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}}
+      else if(PAL.floor==='stone'){g.fillStyle='#565b66';g.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let c=0;c<4;c++){const tones=['#6a707c','#5d636f','#747a86','#646a76'];g.fillStyle=tones[(r+c)%4];g.fillRect(c*128+3,r*128+3,122,122);g.fillStyle='rgba(255,255,255,.10)';g.fillRect(c*128+3,r*128+3,122,14);for(let i=0;i<40;i++){g.fillStyle=i%2?'rgba(255,255,255,.08)':'rgba(0,0,0,.12)';g.fillRect(c*128+8+Math.random()*112,r*128+8+Math.random()*112,3,3);}}g.strokeStyle='#3c4048';g.lineWidth=5;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}}
       else if(PAL.floor==='snow'){g.fillStyle='#f4f9ff';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=i%3?'rgba(255,255,255,.9)':'rgba(170,200,235,.5)';g.fillRect(Math.random()*w,Math.random()*h,3,3);}for(let i=0;i<10;i++){g.fillStyle='rgba(190,215,245,.35)';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,40+Math.random()*60,14+Math.random()*18,0,0,7);g.fill();}}
       else{g.fillStyle='#eef3f2';g.fillRect(0,0,w,h);g.strokeStyle='#c4d4d0';g.lineWidth=4;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}g.fillStyle='rgba(120,160,155,.16)';g.fillRect(0,0,128,128);g.fillRect(256,256,128,128);}
     });
     floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(3,3);
-    const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,13),new THREE.MeshStandardMaterial({map:floorTex,roughness:0.75}));
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,13),new THREE.MeshStandardMaterial({map:floorTex,roughness:0.75,color:id==='christmas'?0x9a7250:0xffffff}));
     floor.rotation.x=-Math.PI/2;floor.position.z=0.6;floor.receiveShadow=true;scene3d.add(floor);
     // 牆面（後＋左右，天花板燈）
     const back=new THREE.Mesh(new THREE.PlaneGeometry(16,6.4),M(PAL.wall,0.95));back.position.set(0,3.2,-3.4);back.receiveShadow=true;scene3d.add(back);
     [-5.6,5.6].forEach(x=>{const side=new THREE.Mesh(new THREE.PlaneGeometry(11,6.4),M(new THREE.Color(PAL.wall).multiplyScalar(0.92).getHex(),0.95));side.position.set(x,3.2,1.4);side.rotation.y=x<0?Math.PI/2:-Math.PI/2;side.receiveShadow=true;scene3d.add(side);});
     box(0,0.09,-3.36,16,0.18,0.06,0xffffff); // 踢腳板
-    [-2.6,0,2.6].forEach(x=>{const lamp=box(x,4.55,-0.8,1.7,0.07,0.55,0xffffff);lamp.material=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3d6,emissiveIntensity:0.9});});
+    if(id!=='christmas'&&id!=='newyear')[-2.6,0,2.6].forEach(x=>{const lamp=box(x,4.55,-0.8,1.7,0.07,0.55,0xffffff);lamp.material=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff3d6,emissiveIntensity:0.9});});
     // 窗戶（左）＋百葉窗
-    const skyTex=canvasTex(256,320,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,PAL.sky[0]);gr.addColorStop(1,PAL.sky[1]);g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.9)';[[60,70,44],[150,50,56],[105,120,38]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.8,y+8,r*.7,0,7);g.fill();});g.fillStyle='rgba(90,140,110,.55)';g.beginPath();g.moveTo(0,h);g.lineTo(70,h-90);g.lineTo(150,h-40);g.lineTo(210,h-100);g.lineTo(w,h);g.fill();});
+    const skyTex=canvasTex(256,320,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,PAL.sky[0]);gr.addColorStop(1,PAL.sky[1]);g.fillStyle=gr;g.fillRect(0,0,w,h);if(id==='christmas'){g.fillStyle='#f7ead0';g.beginPath();g.arc(190,58,24,0,7);g.fill();g.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<120;i++){g.beginPath();g.arc(Math.random()*w,Math.random()*h,1+Math.random()*2,0,7);g.fill();}g.fillStyle='#eaf2fb';g.beginPath();g.moveTo(0,h);g.lineTo(0,h-52);g.quadraticCurveTo(w*0.5,h-96,w,h-44);g.lineTo(w,h);g.fill();}else{g.fillStyle='rgba(255,255,255,.9)';[[60,70,44],[150,50,56],[105,120,38]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r*.8,y+8,r*.7,0,7);g.fill();});g.fillStyle='rgba(90,140,110,.55)';g.beginPath();g.moveTo(0,h);g.lineTo(70,h-90);g.lineTo(150,h-40);g.lineTo(210,h-100);g.lineTo(w,h);g.fill();}});
     const win=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3.1),new THREE.MeshBasicMaterial({map:skyTex}));
-    win.position.set(-3.55,2.75,-3.37);scene3d.add(win);
-    box(-3.55,4.36,-3.33,2.7,0.12,0.1,0xffffff);box(-3.55,1.14,-3.33,2.7,0.12,0.1,0xffffff);
-    box(-4.86,2.75,-3.33,0.12,3.3,0.1,0xffffff);box(-2.24,2.75,-3.33,0.12,3.3,0.1,0xffffff);box(-3.55,2.75,-3.33,0.07,3.1,0.06,0xffffff);
-    for(let i=0;i<7;i++)box(-3.55,4.05-i*0.17,-3.3,2.5,0.055,0.03,0xf4f4f4);
+    win.position.set(-3.55,2.75,-3.37);if(id!=='newyear')scene3d.add(win);
+    if(id!=='newyear'){box(-3.55,4.36,-3.33,2.7,0.12,0.1,0xffffff);box(-3.55,1.14,-3.33,2.7,0.12,0.1,0xffffff);
+    box(-4.86,2.75,-3.33,0.12,3.3,0.1,0xffffff);box(-2.24,2.75,-3.33,0.12,3.3,0.1,0xffffff);box(-3.55,2.75,-3.33,0.07,3.1,0.06,0xffffff);}
+    if(id!=='christmas'&&id!=='newyear')for(let i=0;i<7;i++)box(-3.55,4.05-i*0.17,-3.3,2.5,0.055,0.03,0xf4f4f4);
     // 海報/白板（右）
     const posterTex=canvasTex(320,400,(g,w,h)=>{
       g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
@@ -989,14 +990,13 @@ function buildScene3D(id){
       else{g.fillStyle='#7fb5ad';for(let i=0;i<5;i++)g.fillRect(34,110+i*52,w-68-(i%3)*40,20);}
     });
     const poster=new THREE.Mesh(new THREE.PlaneGeometry(1.85,2.3),new THREE.MeshStandardMaterial({map:posterTex,roughness:0.6}));
-    poster.position.set(3.65,2.8,-3.36);scene3d.add(poster);
-    box(3.65,2.8,-3.4,2.0,2.45,0.06,0x8a93a3);
+    poster.position.set(3.65,2.8,-3.36);if(id!=='christmas'&&id!=='newyear'){scene3d.add(poster);box(3.65,2.8,-3.4,2.0,2.45,0.06,0x8a93a3);}
     // 盆栽
     const plant=(x,z,s=1)=>{cyl(x,0.32*s,z,0.3*s,0.24*s,0.64*s,0xb56545);cyl(x,0.85*s,z,0.05*s,0.07*s,0.6*s,0x6b4a2f);
       const leaves=new THREE.Group();leaves.position.set(x,1.25*s,z);scene3d.add(leaves);
       for(let i=0;i<7;i++){const lf=sph(Math.cos(i*2.4)*0.3*s,Math.sin(i*1.7)*0.22*s,Math.sin(i*2.4)*0.3*s,0.3*s,i%2?0x3f9e5f:0x57b873,leaves);lf.scale.y=0.75;}
       animators3d.push(t=>{leaves.rotation.z=Math.sin(t*1.3+x)*0.045;});};
-    plant(-4.75,-2.5,1.15);
+    if(id!=='christmas'&&id!=='newyear')plant(-4.75,-2.5,1.15);
     const chair=(x,z,c,ry=0)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene3d.add(g);
       box(0,0.62,0,0.72,0.1,0.68,c,0,g);box(0,1.18,-0.32,0.7,1.05,0.1,c,0,g);
       [[-0.3,-0.28],[0.3,-0.28],[-0.3,0.28],[0.3,0.28]].forEach(([lx,lz])=>cyl(lx,0.3,lz,0.035,0.035,0.6,0x555f6e,g));return g;};
@@ -1117,140 +1117,390 @@ function buildScene3D(id){
       cyl(2.55,2.3,-1.5,0.34,0.34,0.06,0x2b2340);cyl(2.55,2.48,-1.5,0.22,0.22,0.32,0x2b2340);box(2.55,2.36,-1.5,0.46,0.09,0.46,0xc0392b);
       pine(-5.0,-1.4,0.95);pine(5.1,-1.5,1.0);
     }else if(id==='newyear'){
-      // 跨年夜：燈串＋氣球＋派對桌＋煙火粒子
+      // ===== 跨年屋頂酒吧（石磚地＋吧台高腳椅＋酒瓶杯＋燈串＋欄杆＋迪斯可燈＋探照燈＋101煙火）=====
       const cols=[0xe2543e,0xf2c14e,0x4a7dd4,0xe86aa8,0x7be0c3];
-      const stringBulbs=[];
-      for(let i=0;i<=16;i++){const x=-4.8+i*0.6,y=4.35-Math.sin(i/16*Math.PI)*0.42;const b=sph(x,y,-3.15,0.075,cols[i%5]);b.material=new THREE.MeshStandardMaterial({color:cols[i%5],emissive:cols[i%5],emissiveIntensity:0.9});stringBulbs.push(b);}
-      animators3d.push(t=>{stringBulbs.forEach((b,i)=>{b.material.emissiveIntensity=0.5+0.7*Math.abs(Math.sin(t*2.6+i*1.1));});});
-      [[-4.3,-2.2],[-3.8,-2.6],[4.3,-2.2],[3.8,-2.6]].forEach(([x,z],i)=>{const bal=sph(x,2.9+(i%2)*0.35,z,0.42,cols[i%5]);bal.scale.y=1.18;cyl(x,2.15+(i%2)*0.35,z,0.015,0.015,0.9,0xffffff);animators3d.push(t=>{bal.position.y=2.9+(i%2)*0.35+Math.sin(t*1.6+i*1.7)*0.07;});});
-      box(-2.9,0.95,-2.15,3.1,0.13,1.25,0x8a5a33);[[-4.25,-2.65],[-1.55,-2.65],[-4.25,-1.65],[-1.55,-1.65]].forEach(([x,z])=>box(x,0.46,z,0.13,0.92,0.13,0x6e4f33));
-      box(-2.9,1.03,-2.15,3.2,0.05,1.35,0x3b2a63);
-      [-3.9,-3.35,-2.2].forEach((x,i)=>{cyl(x,1.18,-2.0,0.11,0.09,0.24,cols[i]);sph(x,1.32,-2.0,0.085,0xffffff);});
-      const cake=cyl(3.55,0.55,-2.2,0.75,0.85,1.1,0xf6e3ee);cyl(3.55,1.35,-2.2,0.55,0.65,0.55,0xffffff);sph(3.55,1.78,-2.2,0.16,0xe2543e);
-      const fwGeo=new THREE.BufferGeometry();const fwPos=new Float32Array(360*3);
-      for(let i=0;i<360;i++){const burst=i%3,cx=[-3.2,0,3.2][burst],cy=3.9+(burst%2)*0.5,a=Math.random()*Math.PI*2,r=Math.random()*0.85;fwPos[i*3]=cx+Math.cos(a)*r;fwPos[i*3+1]=cy+Math.sin(a)*r*0.75;fwPos[i*3+2]=-3.0+Math.random()*0.4;}
-      fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3));
-      const fw=new THREE.Points(fwGeo,new THREE.PointsMaterial({color:0xffd166,size:0.09,transparent:true,opacity:0.95}));scene3d.add(fw);
-      animators3d.push(t=>{fw.material.opacity=0.55+0.45*Math.abs(Math.sin(t*2.8));fw.rotation.z=Math.sin(t*0.7)*0.03;});
-
-      // 信義區天際線＋台北101跨年煙火
+      // 夜空背景（星星＋遠山剪影，蓋住後牆）
+      const skyTexNY=canvasTex(1024,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);
+        gr.addColorStop(0,'#070d26');gr.addColorStop(0.6,'#16224d');gr.addColorStop(1,'#3b2a63');
+        g.fillStyle=gr;g.fillRect(0,0,w,h);
+        g.fillStyle='rgba(255,255,255,.9)';
+        for(let i=0;i<220;i++){g.globalAlpha=0.35+Math.random()*0.65;
+          g.beginPath();g.arc(Math.random()*w,Math.random()*h*0.75,0.8+Math.random()*1.6,0,7);g.fill();}
+        g.globalAlpha=1;g.fillStyle='#f7ead0';g.beginPath();g.arc(880,74,30,0,7);g.fill();
+        g.fillStyle='#101736';g.beginPath();g.moveTo(0,h);g.lineTo(0,h-64);
+        g.quadraticCurveTo(w*0.3,h-130,w*0.55,h-70);g.quadraticCurveTo(w*0.8,h-120,w,h-58);
+        g.lineTo(w,h);g.fill();});
+      const skyPlane=new THREE.Mesh(new THREE.PlaneGeometry(16,6.4),new THREE.MeshBasicMaterial({map:skyTexNY}));
+      skyPlane.position.set(0,3.2,-3.38);scene3d.add(skyPlane);
+      // 信義區天際線（欄杆後）
       const winTex=canvasTex(128,256,(g,w,hh)=>{g.fillStyle='#1c2447';g.fillRect(0,0,w,hh);
         for(let y=12;y<hh-10;y+=18)for(let x=10;x<w-12;x+=18){g.fillStyle=Math.random()<0.62?'#ffd98a':'#33406e';g.fillRect(x,y,9,11);}});
       const tower=(x,z,w2,ht,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w2,ht,w2*0.8),
-        new THREE.MeshStandardMaterial({map:winTex,color:c,roughness:0.7,emissive:0x223055,emissiveIntensity:0.35}));
+        new THREE.MeshStandardMaterial({map:winTex,color:c,roughness:0.7,emissive:0x223055,emissiveIntensity:0.4}));
         m.position.set(x,ht/2,z);scene3d.add(m);box(x,ht+0.07,z,w2*0.5,0.14,w2*0.4,0x2a3560);return m;};
-      tower(-4.6,-3.0,1.15,3.1,0x8fa3cc);tower(-3.35,-3.1,0.95,2.3,0x7d92bd);tower(-2.45,-3.0,0.8,3.7,0x9db1d6);
-      tower(4.65,-3.0,1.2,3.4,0x8fa3cc);tower(3.6,-3.1,0.85,2.1,0x7d92bd);tower(-1.55,-3.15,0.7,1.7,0x6f84ad);
-      // 台北101：八節如意造型（每節上寬下窄）＋尖塔
-      const t101=new THREE.Group();t101.position.set(1.85,0,-2.95);scene3d.add(t101);
-      box(0,0.32,0,1.5,0.64,1.15,0x2e5f63,0,t101); // 裙樓
-      const segMat=new THREE.MeshStandardMaterial({map:winTex,color:0x7fd4c9,roughness:0.45,metalness:0.25,emissive:0x1d5a55,emissiveIntensity:0.55});
-      let ty=0.64;
-      for(let i=0;i<8;i++){const segH=0.42,rB=0.34-i*0.016,rT=rB+0.085;
+      tower(-4.7,-3.15,1.2,2.9,0x8fa3cc);tower(-3.5,-3.2,0.95,2.1,0x7d92bd);tower(-2.6,-3.15,0.8,3.4,0x9db1d6);
+      tower(4.75,-3.15,1.25,3.2,0x8fa3cc);tower(3.7,-3.2,0.85,1.95,0x7d92bd);tower(-1.7,-3.25,0.7,1.55,0x6f84ad);
+      tower(0.15,-3.25,0.75,1.8,0x7d92bd);
+      // 台北101（中右，八節如意造型＋尖塔＋倒數光束）
+      const t101=new THREE.Group();t101.position.set(2.9,0,-3.05);scene3d.add(t101);
+      box(0,0.3,0,1.45,0.6,1.1,0x2e5f63,0,t101);
+      const segMat=new THREE.MeshStandardMaterial({map:winTex,color:0x7fd4c9,roughness:0.45,metalness:0.25,emissive:0x1d5a55,emissiveIntensity:0.6});
+      let ty=0.6;
+      for(let i=0;i<8;i++){const segH=0.44,rB=0.35-i*0.016,rT=rB+0.088;
         const seg=new THREE.Mesh(new THREE.CylinderGeometry(rT,rB,segH,4),segMat);
         seg.rotation.y=Math.PI/4;seg.position.set(0,ty+segH/2,0);seg.castShadow=true;t101.add(seg);
         box(0,ty+segH,0,rT*1.5,0.035,rT*1.5,0xf2c14e,0,t101);ty+=segH;}
       const spireBase=ty;
-      const crown=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.3,0.34,4),segMat);crown.rotation.y=Math.PI/4;crown.position.set(0,ty+0.17,0);t101.add(crown);
-      cyl(0,ty+0.62,0,0.012,0.05,0.62,0xd8e6f2,t101);
-      const beacon=sph(0,ty+0.95,0,0.055,0xff5a5a,t101);beacon.material=new THREE.MeshStandardMaterial({color:0xff5a5a,emissive:0xff2222,emissiveIntensity:1.6});
-      animators3d.push(t=>{beacon.material.emissiveIntensity=0.6+1.4*Math.abs(Math.sin(t*2.4));});
-      // 101 煙火：自塔身各節向外綻放（彩色粒子，呼吸擴散）
-      const fw2Geo=new THREE.BufferGeometry();const N2=520;const fw2Pos=new Float32Array(N2*3);const fw2Col=new Float32Array(N2*3);
+      const crown=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.31,0.36,4),segMat);
+      crown.rotation.y=Math.PI/4;crown.position.set(0,ty+0.18,0);t101.add(crown);
+      cyl(0,ty+0.66,0,0.012,0.05,0.66,0xd8e6f2,t101);
+      const beacon=sph(0,ty+1.02,0,0.06,0xff5a5a,t101);
+      beacon.material=new THREE.MeshStandardMaterial({color:0xff5a5a,emissive:0xff2222,emissiveIntensity:1.6});
+      // 101 煙火（塔身綻放彩色粒子，呼吸擴散）＋天空煙火球
+      const fwGeo=new THREE.BufferGeometry();const NF=620;const fwPos=new Float32Array(NF*3);const fwCol=new Float32Array(NF*3);
       const palette=[[1,0.45,0.35],[1,0.82,0.35],[0.45,0.75,1],[0.95,0.5,0.85],[0.5,1,0.8]];
-      for(let i=0;i<N2;i++){const tierY=0.9+Math.random()*(spireBase-0.6),a=Math.random()*Math.PI*2,r=0.35+Math.random()*0.95;
-        fw2Pos[i*3]=1.85+Math.cos(a)*r;fw2Pos[i*3+1]=tierY+(Math.random()-0.35)*0.55;fw2Pos[i*3+2]=-2.95+Math.sin(a)*r*0.45;
-        const c=palette[i%5];fw2Col[i*3]=c[0];fw2Col[i*3+1]=c[1];fw2Col[i*3+2]=c[2];}
-      fw2Geo.setAttribute('position',new THREE.BufferAttribute(fw2Pos,3));
-      fw2Geo.setAttribute('color',new THREE.BufferAttribute(fw2Col,3));
-      const fw2=new THREE.Points(fw2Geo,new THREE.PointsMaterial({size:0.085,vertexColors:true,transparent:true,opacity:0.95}));
-      scene3d.add(fw2);
-      animators3d.push(t=>{const s=1+0.14*Math.sin(t*1.9);fw2.scale.set(s,1,s);fw2.position.x=1.85*(1-s);fw2.position.z=-2.95*(1-s);
-        fw2.material.opacity=0.65+0.35*Math.abs(Math.sin(t*2.6));});
-      // 倒數光束
-      const beam=cyl(1.85,spireBase+1.15,-2.95,0.02,0.09,1.1,0xfff3c4);
-      beam.material=new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0.35});
-      chair(-1.9,-0.7,0x3b2a63,Math.PI+0.3);chair(2.1,-0.7,0xc0392b,Math.PI-0.3);
-    }else if(id==='christmas'){
-      // 聖誕樹（右）: 三層圓錐＋彩球＋星星，彩球呼吸閃爍
-      const tree=new THREE.Group();tree.position.set(3.55,0,-2.35);scene3d.add(tree);
-      cyl(0,0.28,0,0.42,0.34,0.56,0xc0392b,tree);cyl(0,0.75,0,0.09,0.12,0.55,0x6b4a2f,tree);
-      [[1.35,1.25],[1.05,2.05],[0.72,2.8]].forEach(([r,y],i)=>{const cone=new THREE.Mesh(new THREE.ConeGeometry(r,1.55,18),M(i%2?0x2e7d4f:0x35965e,0.9));cone.position.set(0,y,0);cone.castShadow=true;tree.add(cone);});
-      const star=sph(0,3.72,0,0.2,0xf2c14e,tree);star.material=new THREE.MeshStandardMaterial({color:0xf2c14e,emissive:0xf39c12,emissiveIntensity:1.2});
-      const bulbCols=[0xe2543e,0xf2c14e,0x4a7dd4,0xe86aa8,0x7be0c3];const bulbs=[];
-      for(let i=0;i<26;i++){const a=i*2.4,y=1.05+(i%9)*0.27,r=1.28-(y-1.05)*0.34;const b=sph(Math.cos(a)*r,y,Math.sin(a)*r*0.55+0.18,0.085,bulbCols[i%5],tree);b.material=new THREE.MeshStandardMaterial({color:bulbCols[i%5],emissive:bulbCols[i%5],emissiveIntensity:0.75});bulbs.push(b);}
-      animators3d.push(t=>{bulbs.forEach((b,i)=>{b.material.emissiveIntensity=0.45+0.55*Math.abs(Math.sin(t*2.2+i*0.9));});star.rotation.y=t*1.4;});
-      // 禮物盒（樹下＋左側）
-      const gift=(x,z,s,c,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene3d.add(g);box(0,0.3*s,0,0.72*s,0.6*s,0.72*s,c,0,g);box(0,0.63*s,0,0.78*s,0.1*s,0.78*s,c,0,g);box(0,0.34*s,0,0.14*s,0.68*s,0.8*s,0xf2c14e,0,g);box(0,0.34*s,0,0.8*s,0.68*s,0.14*s,0xf2c14e,0,g);};
-      gift(2.55,-1.55,1,0xc0392b,0.4);gift(4.45,-1.7,0.8,0x2e7d4f,-0.3);gift(3.5,-1.25,0.65,0x4a7dd4,0.9);gift(-4.35,-1.5,0.9,0xe86aa8,0.2);
-      // 派對桌（左）＋熱可可杯＋薑餅屋
-      box(-2.9,0.95,-2.15,3.1,0.13,1.25,0x8a5a33);[[-4.25,-2.65],[-1.55,-2.65],[-4.25,-1.65],[-1.55,-1.65]].forEach(([x,z])=>box(x,0.46,z,0.13,0.92,0.13,0x6e4f33));
-      box(-2.9,1.03,-2.15,3.2,0.05,1.35,0xc0392b);
-      [-3.9,-3.35,-2.2].forEach((x,i)=>{cyl(x,1.18,-2.0,0.11,0.09,0.24,[0xc0392b,0x2e7d4f,0xf2c14e][i]);sph(x,1.32,-2.0,0.085,0xffffff);});
-      box(-2.75,1.32,-2.5,0.85,0.55,0.7,0xb56545);const roof=new THREE.Mesh(new THREE.ConeGeometry(0.72,0.5,4),M(0x8a4a33,0.9));roof.position.set(-2.75,1.85,-2.5);roof.rotation.y=Math.PI/4;roof.castShadow=true;scene3d.add(roof);box(-2.75,1.28,-2.13,0.24,0.38,0.04,0x5d3a24);
-      // 燈串（後牆上方垂弧）＋雪花
+      for(let i=0;i<NF;i++){const tierY=0.9+Math.random()*(spireBase-0.5),a=Math.random()*Math.PI*2,r=0.38+Math.random()*1.05;
+        fwPos[i*3]=2.9+Math.cos(a)*r;fwPos[i*3+1]=tierY+(Math.random()-0.35)*0.6;fwPos[i*3+2]=-3.05+Math.sin(a)*r*0.42;
+        const c=palette[i%5];fwCol[i*3]=c[0];fwCol[i*3+1]=c[1];fwCol[i*3+2]=c[2];}
+      fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3));
+      fwGeo.setAttribute('color',new THREE.BufferAttribute(fwCol,3));
+      const fw=new THREE.Points(fwGeo,new THREE.PointsMaterial({size:0.09,vertexColors:true,transparent:true,opacity:0.95}));
+      scene3d.add(fw);
+      const bursts=[];
+      [[-3.3,4.35,0xffd166],[-0.6,4.7,0xe86aa8],[3.9,4.5,0x7be0c3]].forEach(([cx,cy,c],bi)=>{
+        const g2=new THREE.BufferGeometry();const pos=new Float32Array(90*3);
+        for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,r=0.25+Math.random()*0.62;
+          pos[i*3]=cx+Math.cos(a)*r;pos[i*3+1]=cy+Math.sin(a)*r*0.8;pos[i*3+2]=-3.1;}
+        g2.setAttribute('position',new THREE.BufferAttribute(pos,3));
+        const pts=new THREE.Points(g2,new THREE.PointsMaterial({color:c,size:0.085,transparent:true,opacity:0.95}));
+        pts.userData={cx,cy,bi};scene3d.add(pts);bursts.push(pts);});
+      const beam101=cyl(2.9,spireBase+1.5,-3.05,0.02,0.1,1.4,0xfff3c4);
+      beam101.material=new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0.32});
+      // ----- 欄杆（後方整排，玻璃＋金屬扶手）-----
+      const railZ=-2.62;
+      const glass=new THREE.Mesh(new THREE.PlaneGeometry(11,0.92),
+        new THREE.MeshStandardMaterial({color:0x9fd4e8,transparent:true,opacity:0.2,roughness:0.15,metalness:0.3,side:THREE.DoubleSide}));
+      glass.position.set(0,0.62,railZ);scene3d.add(glass);
+      const railTop=cyl(0,1.12,railZ,0.045,0.045,11,0xd8c9a0);railTop.rotation.z=Math.PI/2;
+      const railMid=cyl(0,0.6,railZ,0.025,0.025,11,0x8a97a3);railMid.rotation.z=Math.PI/2;
+      for(let i=0;i<=10;i++)cyl(-5+i,0.56,railZ,0.035,0.035,1.12,0x5a6675);
+      box(0,0.07,railZ,11,0.14,0.22,0x4a4a55); // 欄杆基座
+      // 霓虹倒數牌（欄杆中央偏左）
+      const neonTex=canvasTex(512,160,(g,w,h)=>{g.fillStyle='rgba(10,12,34,0.92)';g.fillRect(0,0,w,h);
+        g.strokeStyle='#e86aa8';g.lineWidth=5;g.strokeRect(8,8,w-16,h-16);
+        g.textAlign='center';g.shadowColor='#ffd166';g.shadowBlur=22;
+        g.fillStyle='#ffe9a8';g.font='bold 84px sans-serif';g.fillText('2027',w/2-70,108);
+        g.shadowColor='#7be0c3';g.fillStyle='#c8fff0';g.font='bold 44px sans-serif';
+        g.fillText('跨年',w/2+128,100);});
+      const neon=new THREE.Mesh(new THREE.PlaneGeometry(2.1,0.66),
+        new THREE.MeshBasicMaterial({map:neonTex,transparent:true}));
+      neon.position.set(-3.0,3.92,railZ+0.06);scene3d.add(neon);
+      // ----- 吧台（左，L 型）＋背櫃酒瓶牆 -----
+      const bar=new THREE.Group();bar.position.set(-3.05,0,-1.55);bar.rotation.y=0.18;scene3d.add(bar);
+      box(0,0.62,0,3.0,1.24,0.85,0x3a2c4a,0,bar); // 吧台身
+      box(0,1.3,0,3.25,0.11,1.05,0x8a5a33,0,bar); // 木檯面
+      box(0,0.95,0.46,3.0,0.09,0.05,0xf2c14e,0,bar); // 金色飾條
+      for(let i=0;i<6;i++)box(-1.25+i*0.5,0.55,0.44,0.34,0.85,0.04,i%2?0x4a3860:0x443257,0,bar);
+      const footRail=cyl(0,0.28,0.62,0.035,0.035,2.9,0xd8c9a0,bar);footRail.rotation.z=Math.PI/2;
+      // 背櫃（酒瓶牆＋層板燈）
+      box(0,2.15,-0.85,3.1,2.5,0.22,0x2c2140,0,bar);
+      const bottleCols=[0x37b08a,0xe2543e,0xf2a541,0x4a7dd4,0xe86aa8,0x7be0c3,0xf2c14e];
+      [1.55,2.25,2.95].forEach((sy,row)=>{
+        box(0,sy-0.32,-0.68,2.9,0.07,0.34,0x8a5a33,0,bar);
+        const strip=box(0,sy-0.26,-0.52,2.9,0.035,0.04,0xffd98a,0,bar);
+        strip.material=new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0xffc95e,emissiveIntensity:1.4});
+        for(let i=0;i<8;i++){const bx=-1.26+i*0.36,bh=0.42+((i+row)%3)*0.1;
+          const bot=cyl(bx,sy-0.28+bh/2,-0.68,0.085,0.095,bh,bottleCols[(i+row*3)%7],bar);
+          bot.material=new THREE.MeshStandardMaterial({color:bottleCols[(i+row*3)%7],roughness:0.2,metalness:0.1,
+            emissive:bottleCols[(i+row*3)%7],emissiveIntensity:0.28});
+          cyl(bx,sy-0.28+bh+0.09,-0.68,0.03,0.05,0.18,bottleCols[(i+row*3)%7],bar);}});
+      // 檯面：調酒杯＋酒瓶＋冰桶
+      const glassCup=(x,y,z,c,parent=scene3d)=>{const cup=cyl(x,y+0.11,z,0.085,0.06,0.22,0xdff2fb,parent);
+        cup.material=new THREE.MeshStandardMaterial({color:0xdff2fb,transparent:true,opacity:0.55,roughness:0.1});
+        cyl(x,y+0.1,z,0.075,0.055,0.15,c,parent);
+        const straw=cyl(x+0.05,y+0.3,z,0.016,0.016,0.3,0xe86aa8,parent);straw.rotation.z=-0.35;};
+      glassCup(-0.95,1.36,0.18,0xf2a541,bar);glassCup(-0.55,1.36,-0.12,0xe86aa8,bar);
+      glassCup(0.75,1.36,0.22,0x37b08a,bar);
+      cyl(0.15,1.62,0,0.09,0.1,0.52,0x37b08a,bar);cyl(0.15,1.95,0,0.032,0.052,0.2,0x37b08a,bar);
+      cyl(1.25,1.52,-0.15,0.24,0.19,0.34,0xb9c4cc,bar);sph(1.25,1.72,-0.15,0.17,0xeaf6fb,bar);
+      // 高腳椅 ×3（吧台前）
+      const stool=(x,z,c)=>{const g=new THREE.Group();g.position.set(x,0,z);scene3d.add(g);
+        cyl(0,0.92,0,0.34,0.34,0.13,c,g);cyl(0,0.48,0,0.045,0.045,0.8,0xb9c4cc,g);
+        cyl(0,0.05,0,0.3,0.34,0.09,0x5a6675,g);
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.025,8,24),M(0xd8c9a0,0.4));
+        ring.rotation.x=Math.PI/2;ring.position.y=0.32;g.add(ring);};
+      stool(-3.95,-0.55,0xb03030);stool(-3.0,-0.42,0x3a2c4a);stool(-2.05,-0.55,0xb03030);
+      // ----- 高桌（右）＋酒杯＋氣球 -----
+      const highTable=(x,z)=>{cyl(x,1.12,z,0.62,0.62,0.08,0x2c2140);
+        cyl(x,0.56,z,0.05,0.05,1.05,0xb9c4cc);cyl(x,0.05,z,0.36,0.42,0.09,0x5a6675);
+        glassCup(x-0.22,1.16,z+0.1,0xe2543e);glassCup(x+0.25,1.16,z-0.12,0x4a7dd4);};
+      highTable(3.35,-0.85);highTable(4.35,-1.9);
+      stool(2.55,-0.25,0x24405e);stool(4.1,-0.3,0xb03030);
+      [[-4.5,-2.1],[4.55,-2.15]].forEach(([x,z],i)=>{
+        for(let k=0;k<3;k++){const bal=sph(x+(k-1)*0.34,2.75+((k+i)%2)*0.32,z,0.34,cols[(k+i*2)%5]);
+          bal.scale.y=1.18;bal.material=new THREE.MeshStandardMaterial({color:cols[(k+i*2)%5],roughness:0.35,metalness:0.35});
+          cyl(x+(k-1)*0.34,2.05+((k+i)%2)*0.32,z,0.012,0.012,0.75,0xcccccc);
+          animators3d.push(t=>{bal.position.y=2.75+((k+i)%2)*0.32+Math.sin(t*1.6+k*1.7+i)*0.06;});}});
+      // ----- 燈串（兩排垂弧，暖黃）-----
       const stringBulbs=[];
-      for(let i=0;i<=16;i++){const x=-4.8+i*0.6,y=4.35-Math.sin(i/16*Math.PI)*0.42;const b=sph(x,y,-3.15,0.075,bulbCols[i%5]);b.material=new THREE.MeshStandardMaterial({color:bulbCols[i%5],emissive:bulbCols[i%5],emissiveIntensity:0.9});stringBulbs.push(b);}
-      animators3d.push(t=>{stringBulbs.forEach((b,i)=>{b.material.emissiveIntensity=0.5+0.7*Math.abs(Math.sin(t*2.6+i*1.1));});});
-      const snowGeo=new THREE.BufferGeometry();const snowPos=new Float32Array(240*3);
-      for(let i=0;i<240;i++){snowPos[i*3]=-5.5+Math.random()*11;snowPos[i*3+1]=Math.random()*5;snowPos[i*3+2]=-3+Math.random()*4.5;}
-      snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
-      const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:0.07,transparent:true,opacity:0.9}));scene3d.add(snow);
-      animators3d.push(t=>{const pos=snow.geometry.attributes.position;for(let i=0;i<240;i++){let y=pos.getY(i)-0.006;if(y<0.05)y=5;pos.setY(i,y);pos.setX(i,pos.getX(i)+Math.sin(t*1.5+i)*0.0016);}pos.needsUpdate=true;});
-
-      // 小精靈（兩隻，綠帽尖耳，上下彈跳）
+      [[-1.9,4.55],[0.4,4.75]].forEach(([zz,yy],row)=>{
+        for(let i=0;i<=18;i++){const x=-4.9+i*(9.8/18);
+          const y=yy-Math.abs(Math.sin(i/18*Math.PI*2+row))*0.36;
+          const b=sph(x,y,zz,0.06,row?0xffd98a:cols[i%5]);
+          b.material=new THREE.MeshStandardMaterial({color:row?0xffd98a:cols[i%5],
+            emissive:row?0xffc95e:cols[i%5],emissiveIntensity:1.3});
+          b.castShadow=false;stringBulbs.push(b);}});
+      // ----- 迪斯可球＋彩色旋轉光束 -----
+      const disco=new THREE.Group();disco.position.set(1.35,4.25,-0.9);scene3d.add(disco);
+      cyl(1.35,4.85,-0.9,0.02,0.02,0.7,0x8a97a3);
+      const ballTex=canvasTex(256,128,(g,w,h)=>{const cc=['#e8f2fb','#b9d4ee','#f7d9ec','#d9f2e2','#f7ecc8'];
+        for(let y=0;y<8;y++)for(let x=0;x<16;x++){g.fillStyle=cc[(x+y*3)%5];g.fillRect(x*16+1,y*16+1,14,14);}});
+      const ball=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,18),
+        new THREE.MeshStandardMaterial({map:ballTex,roughness:0.25,metalness:0.65,emissive:0x8899bb,emissiveIntensity:0.35}));
+      disco.add(ball);
+      const beamCols=[0xe86aa8,0x37d4e8,0xf2c14e,0x7be0c3,0x9a6bff,0xe2543e];
+      const beamGroup=new THREE.Group();beamGroup.position.copy(disco.position);scene3d.add(beamGroup);
+      beamCols.forEach((c,i)=>{const holder=new THREE.Group();holder.rotation.y=i/6*Math.PI*2;
+        const cone=new THREE.Mesh(new THREE.ConeGeometry(0.55,4.4,18,1,true),
+          new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.075,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+        cone.position.set(1.55,-1.95,0);cone.rotation.z=0.62;holder.add(cone);beamGroup.add(holder);
+        const spot=cyl(2.9,0.03,0,0.55,0.55,0.02,c,holder);
+        spot.material=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.3,blending:THREE.AdditiveBlending,depthWrite:false});
+        spot.castShadow=false;});
+      const discoLight=new THREE.PointLight(0xe86aa8,0.9,11);discoLight.position.copy(disco.position);scene3d.add(discoLight);
+      // ----- 探照燈 ×2（後方兩側，光束掃向夜空）-----
+      const searchlights=[];
+      [[-3.95,-2.3,0.5],[4.05,-2.3,-0.5]].forEach(([x,z,dir],i)=>{
+        const fix=new THREE.Group();fix.position.set(x,0.55,z);scene3d.add(fix);
+        box(0,-0.28,0,0.5,0.55,0.5,0x2f3542,0,fix);
+        const head=cyl(0,0.12,0,0.24,0.3,0.5,0x454e5e,fix);head.rotation.x=0.7;
+        const lens=sph(0,0.3,0.16,0.19,0xfff3c4,fix);
+        lens.material=new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffe9a8,emissiveIntensity:2.4});
+        const pivot=new THREE.Group();pivot.position.set(x,0.85,z);scene3d.add(pivot);
+        const beam=new THREE.Mesh(new THREE.ConeGeometry(0.8,7.5,20,1,true),
+          new THREE.MeshBasicMaterial({color:0xfff0b8,transparent:true,opacity:0.085,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+        beam.position.y=3.75;beam.rotation.x=Math.PI; // 錐尖朝下（燈具處）
+        const tilt=new THREE.Group();tilt.rotation.z=dir;tilt.add(beam);pivot.add(tilt);
+        searchlights.push([pivot,dir,i]);});
+      animators3d.push(t=>{
+        ball.rotation.y=t*0.9;beamGroup.rotation.y=t*0.75;
+        discoLight.color.setHSL((t*0.09)%1,0.75,0.65);
+        discoLight.intensity=0.8+0.3*Math.sin(t*3.1);
+        stringBulbs.forEach((b,i)=>{b.material.emissiveIntensity=0.85+0.65*Math.abs(Math.sin(t*2.6+i*1.1));});
+        beacon.material.emissiveIntensity=0.6+1.5*Math.abs(Math.sin(t*2.4));
+        const s=1+0.13*Math.sin(t*1.9);fw.scale.set(s,1,s);fw.position.x=2.9*(1-s);fw.position.z=-3.05*(1-s);
+        fw.material.opacity=0.65+0.35*Math.abs(Math.sin(t*2.6));
+        bursts.forEach(pts=>{const ph=((t*0.45+pts.userData.bi*0.37)%1);
+          const sc=0.55+ph*1.15;pts.scale.set(sc,sc,1);
+          pts.position.x=pts.userData.cx*(1-sc);pts.position.y=pts.userData.cy*(1-sc);
+          pts.material.opacity=0.95*(1-ph*0.75);});
+        searchlights.forEach(([pivot,dir,i])=>{
+          pivot.rotation.z=Math.sin(t*0.55+i*2.4)*0.42;
+          pivot.rotation.x=Math.sin(t*0.38+i*1.7)*0.14;});
+      });
+    }else if(id==='christmas'){
+      // ===== 溫暖聖誕客廳（參考圖：石壁爐＋壁爐台花環聖誕襪＋大聖誕樹＋沙發蠟燭＋雪夜窗）=====
+      const warmBulb=(x,y,z,r=0.045,parent=scene3d,c=0xffd98a)=>{const b=sph(x,y,z,r,c,parent);
+        b.material=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6});b.castShadow=false;return b;};
+      const twinkles=[];
+      // 地毯（奶油色＋紅邊，橢圓）
+      const rug=cyl(0,0.025,-0.55,2.45,2.45,0.05,0xd8c4a2);rug.scale.z=0.68;rug.castShadow=false;
+      const rugIn=cyl(0,0.055,-0.55,2.05,2.05,0.02,0xc9ae84);rugIn.scale.z=0.68;rugIn.castShadow=false;
+      const rugCore=cyl(0,0.07,-0.55,1.55,1.55,0.015,0xc9a06a);rugCore.scale.z=0.68;rugCore.castShadow=false;
+      // 牆面木樑＋護牆板，讓客廳有層次
+      box(0,4.78,-3.34,16,0.34,0.12,0x6e4a2c);
+      box(0,0.62,-3.36,16,0.08,0.06,0xa87c52);
+      // ----- 石壁爐（左中，畫面主角）-----
+      const stoneTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#5d4c3e';g.fillRect(0,0,w,h);
+        const tones=['#8a7663','#77624f','#97826c','#6b5847','#84705c','#5f4f40'];
+        const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);};let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+        for(let row=0;row<9;row++){let x=-20-rnd()*30;const y=row*58;
+          while(x<w+20){const sw=64+rnd()*86;g.fillStyle=tones[Math.floor(rnd()*tones.length)];
+            rr(x+4,y+4,sw-8,50,16);g.fill();
+            g.fillStyle='rgba(255,235,200,.14)';rr(x+10,y+8,sw-24,16,8);g.fill();
+            g.fillStyle='rgba(0,0,0,.18)';rr(x+10,y+38,sw-24,12,6);g.fill();x+=sw;}}});
+      const fp=new THREE.Group();fp.position.set(-1.78,0,-3.02);scene3d.add(fp);
+      const breast=new THREE.Mesh(new THREE.BoxGeometry(2.85,4.7,0.55),
+        new THREE.MeshStandardMaterial({map:stoneTex,roughness:0.95}));
+      breast.position.set(0,2.35,0);breast.castShadow=true;breast.receiveShadow=true;fp.add(breast);
+      box(0,0.09,0.42,3.25,0.18,1.05,0x77624f,0,fp); // 爐前石台
+      box(0,0.82,0.3,1.5,1.42,0.14,0x1c100a,0,fp); // 爐口
+      const glowPlane=new THREE.Mesh(new THREE.PlaneGeometry(1.34,1.24),
+        new THREE.MeshBasicMaterial({color:0x7a2c05}));
+      glowPlane.position.set(0,0.82,0.38);fp.add(glowPlane);
+      // 柴火
+      [[-0.28,0.3,0.42,0.5],[0.24,0.28,0.45,-0.45],[0,0.42,0.4,0.12]].forEach(([x,y,z,rz])=>{
+        const log=cyl(x,y,z,0.085,0.095,0.85,0x5d3a24,fp);log.rotation.z=Math.PI/2+rz*0.25;log.rotation.y=rz;});
+      // 火焰（三層錐體＋餘燼，跳動）
+      const flames=[];
+      [[0,0.82,0.46,0.42,1.15,0xff7a1a,2.1],[-0.24,0.66,0.48,0.22,0.68,0xff9a2e,2.0],
+       [0.25,0.68,0.48,0.2,0.72,0xff8c1a,2.0],[0,0.7,0.5,0.17,0.6,0xffd166,2.3]].forEach(([x,y,z,r,hh,c,ei],i)=>{
+        const f=new THREE.Mesh(new THREE.ConeGeometry(r,hh,12),
+          new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.94}));
+        f.position.set(x,y,z);fp.add(f);flames.push([f,i]);});
+      for(let i=0;i<14;i++)warmBulb(-0.45+Math.random()*0.9,0.32+Math.random()*0.2,0.52,0.028,fp,0xffb347);
+      const fireLight=new THREE.PointLight(0xff8c3a,1.5,7.5);fireLight.position.set(-1.78,1.0,-2.2);scene3d.add(fireLight);
+      animators3d.push(t=>{flames.forEach(([f,i])=>{f.scale.y=1+0.16*Math.sin(t*8+i*1.7);
+        f.scale.x=1+0.08*Math.sin(t*6.3+i*2.1);f.rotation.z=0.05*Math.sin(t*5+i);});
+        fireLight.intensity=1.4+0.28*Math.sin(t*7.3)+0.14*Math.sin(t*13.7);});
+      // 壁爐台（原木）＋花環松枝垂飾
+      box(0,1.68,0.34,3.2,0.17,0.72,0x7a5230,0,fp);
+      box(0,1.58,0.34,3.2,0.06,0.72,0x5d3f24,0,fp);
+      const garland=(pts,parent=scene3d)=>{pts.forEach(([x,y,z],i)=>{
+        const s=sph(x,y,z,0.11,i%2?0x2e6b3e:0x3a7d4a,parent);s.scale.y=0.8;s.castShadow=false;
+        if(i%2===0)twinkles.push(warmBulb(x,y-0.04,z+0.1,0.04,parent));
+        if(i%3===1)sph(x+0.05,y+0.05,z+0.09,0.04,0xc0392b,parent).castShadow=false;});};
+      const mantelPts=[];for(let i=0;i<=20;i++){const x=-1.5+i*0.15;
+        mantelPts.push([x,1.82-Math.sin(i/20*Math.PI)*0.1,0.62]);}
+      garland(mantelPts,fp);
+      [-1.52,1.52].forEach(sx=>{const drape=[];for(let i=0;i<6;i++)drape.push([sx,1.78-i*0.16,0.6]);garland(drape,fp);});
+      // 聖誕襪 ×5（紅白／奶油，掛在壁爐台下）
+      const stocking=(x,c,cuff)=>{const g=new THREE.Group();g.position.set(x,1.62,0.66);g.scale.set(0.82,0.82,1);fp.add(g);
+        box(0,-0.3,0,0.3,0.58,0.11,c,0,g);box(0.11,-0.62,0,0.5,0.25,0.11,c,0,g);
+        box(0,-0.03,0,0.35,0.16,0.13,cuff,0,g);
+        box(0,-0.3,0.065,0.3,0.09,0.02,cuff,0,g);
+        sph(0.3,-0.62,0.04,0.075,cuff,g).castShadow=false;};
+      stocking(-1.08,0xb03030,0xf5ead6);stocking(-0.55,0xf0e2c8,0xb03030);
+      stocking(0,0xb03030,0xf5ead6);stocking(0.55,0xf0e2c8,0x2e6b3e);stocking(1.08,0xb03030,0xf5ead6);
+      // 花圈（壁爐上方）＋蝴蝶結
+      const wreath=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.17,12,30),M(0x2e6b3e,0.95));
+      wreath.position.set(0,3.42,0.34);fp.add(wreath);
+      for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+        twinkles.push(warmBulb(Math.cos(a)*0.46,3.42+Math.sin(a)*0.46,0.5,0.038,fp));
+        if(i%2)sph(Math.cos(a+0.2)*0.46,3.42+Math.sin(a+0.2)*0.46,0.5,0.045,0xc0392b,fp).castShadow=false;}
+      box(0,2.9,0.42,0.34,0.18,0.09,0xb03030,0,fp);
+      box(-0.1,2.74,0.42,0.13,0.24,0.07,0xb03030,0,fp).rotation.z=0.3;
+      box(0.1,2.74,0.42,0.13,0.24,0.07,0xb03030,0,fp).rotation.z=-0.3;
+      // Merry Christmas 木牌＋壁爐台蠟燭
+      const signTex=canvasTex(384,160,(g,w,h)=>{g.fillStyle='#6e4a2c';g.fillRect(0,0,w,h);
+        g.strokeStyle='#f2d8a0';g.lineWidth=5;g.strokeRect(10,10,w-20,h-20);
+        g.fillStyle='#f7e7c3';g.font='bold 52px Georgia,serif';g.textAlign='center';
+        g.fillText('MERRY',w/2,68);g.font='bold 44px Georgia,serif';g.fillText('CHRISTMAS',w/2,124);});
+      const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.44),
+        new THREE.MeshStandardMaterial({map:signTex,roughness:0.8}));
+      sign.position.set(-0.95,2.12,0.55);sign.rotation.x=-0.1;fp.add(sign);
+      const candle=(x,y,z,hh,parent=scene3d)=>{cyl(x,y+hh/2,z,0.055,0.06,hh,0xf7ecd4,parent);
+        const fl=sph(x,y+hh+0.07,z,0.04,0xffc95e,parent);fl.scale.y=1.7;
+        fl.material=new THREE.MeshStandardMaterial({color:0xffc95e,emissive:0xffa726,emissiveIntensity:2.2});
+        fl.castShadow=false;twinkles.push(fl);return fl;};
+      candle(0.95,1.77,0.5,0.34,fp);candle(1.18,1.77,0.42,0.24,fp);candle(1.38,1.77,0.55,0.42,fp);
+      candle(-1.42,1.77,0.45,0.28,fp);
+      // 爐邊柴籃＋火鉗
+      cyl(1.85,0.3,-2.55,0.34,0.27,0.6,0x9a6b45);
+      [[1.72,0.68],[1.95,0.74],[1.85,0.6]].forEach(([x,y])=>{const l=cyl(x,y,-2.55,0.07,0.08,0.62,0x6b4a2f);l.rotation.z=0.5;});
+      // ----- 雪夜窗（中右，樹後透出）-----
+      const nightTex=canvasTex(256,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);
+        gr.addColorStop(0,'#0d1f3c');gr.addColorStop(1,'#274b73');g.fillStyle=gr;g.fillRect(0,0,w,h);
+        g.fillStyle='#f7ead0';g.beginPath();g.arc(196,62,26,0,7);g.fill();
+        g.fillStyle='rgba(255,255,255,.95)';
+        for(let i=0;i<130;i++){g.beginPath();g.arc(Math.random()*w,Math.random()*h,1+Math.random()*2.2,0,7);g.fill();}
+        g.fillStyle='#12283f';g.beginPath();g.moveTo(0,h);g.lineTo(0,h-70);
+        g.quadraticCurveTo(w*0.4,h-120,w,h-60);g.lineTo(w,h);g.fill();
+        g.fillStyle='#eaf2fb';g.beginPath();g.moveTo(0,h);g.lineTo(0,h-46);
+        g.quadraticCurveTo(w*0.45,h-84,w,h-38);g.lineTo(w,h);g.fill();
+        g.fillStyle='#173a2a';[[38,250],[78,282],[214,268]].forEach(([x,y])=>{
+          g.beginPath();g.moveTo(x,y-72);g.lineTo(x-26,y+24);g.lineTo(x+26,y+24);g.fill();});});
+      const winG=new THREE.Group();winG.position.set(1.28,2.95,-3.34);scene3d.add(winG);
+      const winPane=new THREE.Mesh(new THREE.PlaneGeometry(1.55,2.7),new THREE.MeshBasicMaterial({map:nightTex}));
+      winG.add(winPane);
+      box(0,1.42,0.04,1.75,0.14,0.1,0x7a5230,0,winG);box(0,-1.42,0.04,1.75,0.14,0.1,0x7a5230,0,winG);
+      box(-0.84,0,0.04,0.14,2.95,0.1,0x7a5230,0,winG);box(0.84,0,0.04,0.14,2.95,0.1,0x7a5230,0,winG);
+      box(0,0,0.05,0.07,2.7,0.06,0x7a5230,0,winG);box(0,0.45,0.05,1.55,0.07,0.06,0x7a5230,0,winG);
+      box(0,-0.45,0.05,1.55,0.07,0.06,0x7a5230,0,winG);
+      candle(1.28,1.56,-3.18,0.22);
+      // ----- 大聖誕樹（右）-----
+      const tree=new THREE.Group();tree.position.set(2.72,0,-2.25);scene3d.add(tree);
+      cyl(0,0.16,0,0.62,0.72,0.3,0xb03030,tree); // 樹裙
+      cyl(0,0.5,0,0.1,0.14,0.55,0x5d3a24,tree);
+      [[1.28,1.12],[1.06,1.78],[0.84,2.42],[0.6,3.02],[0.36,3.56]].forEach(([r,y],i)=>{
+        const cone=new THREE.Mesh(new THREE.ConeGeometry(r,1.35,20),M(i%2?0x1d4d2e:0x265c38,0.95));
+        cone.position.set(0,y,0);cone.castShadow=true;tree.add(cone);});
+      // 螺旋暖燈串
+      for(let i=0;i<72;i++){const t=i/71,y=0.72+t*3.15,a=t*Math.PI*7.5,r=1.3*(1-t*0.78);
+        twinkles.push(warmBulb(Math.cos(a)*r,y,Math.sin(a)*r*0.72+0.1,0.042,tree));}
+      // 紅金彩球
+      for(let i=0;i<38;i++){const t=Math.random(),y=0.8+t*2.95,a=Math.random()*Math.PI*2,r=1.28*(1-t*0.76);
+        const o=sph(Math.cos(a)*r,y,Math.sin(a)*r*0.72+0.12,0.075,i%2?0xc0392b:0xd9a441,tree);
+        o.material=new THREE.MeshStandardMaterial({color:i%2?0xc0392b:0xd9a441,roughness:0.3,metalness:0.55});
+        o.castShadow=false;}
+      // 星星樹頂（雙十字星）
+      const starG=new THREE.Group();starG.position.set(0,4.32,0);tree.add(starG);
+      const starMat=new THREE.MeshStandardMaterial({color:0xf2c14e,emissive:0xf39c12,emissiveIntensity:1.5});
+      [0,Math.PI/4].forEach(rz=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.13,0.07),starMat);
+        bar.rotation.z=rz;starG.add(bar);const bar2=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.52,0.07),starMat);
+        bar2.rotation.z=rz;starG.add(bar2);});
+      warmBulb(0,0,0.08,0.09,starG,0xffe6a0);
+      const treeLight=new THREE.PointLight(0xffc95e,0.9,6);treeLight.position.set(2.72,2.4,-1.3);scene3d.add(treeLight);
+      animators3d.push(t=>{starG.rotation.y=Math.sin(t*1.2)*0.35;
+        twinkles.forEach((b,i)=>{if(b.material&&b.material.emissiveIntensity!==undefined)
+          b.material.emissiveIntensity=1.25+0.75*Math.abs(Math.sin(t*2.3+i*0.85));});});
+      // 禮物盒（樹下＋爐邊，奶油／紅／綠緞帶）
+      const gift=(x,z,s,c,ribbon,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene3d.add(g);
+        box(0,0.28*s,0,0.68*s,0.56*s,0.68*s,c,0,g);box(0,0.59*s,0,0.74*s,0.09*s,0.74*s,c,0,g);
+        box(0,0.32*s,0,0.13*s,0.64*s,0.76*s,ribbon,0,g);box(0,0.32*s,0,0.76*s,0.64*s,0.13*s,ribbon,0,g);
+        sph(-0.09*s,0.68*s,0,0.09*s,ribbon,g);sph(0.09*s,0.68*s,0,0.09*s,ribbon,g);};
+      gift(1.95,-1.45,1.05,0xf0e2c8,0xb03030,0.35);gift(3.55,-1.55,0.85,0xb03030,0xf2c14e,-0.3);
+      gift(2.7,-1.15,0.62,0x2e6b42,0xf0e2c8,0.8);gift(-3.15,-1.85,0.8,0xf0e2c8,0x2e6b42,0.2);
+      gift(3.35,-2.15,0.55,0xd9a441,0xb03030,0.1);
+      // ----- 沙發（右前景，奶油＋紅抱枕毛毯）-----
+      const sofa=new THREE.Group();sofa.position.set(3.05,0,-0.1);sofa.rotation.y=-0.42;scene3d.add(sofa);
+      box(0,0.52,0,2.0,0.55,0.95,0xe6d7bd,0,sofa);
+      box(0,1.12,-0.42,2.0,1.05,0.28,0xe6d7bd,0,sofa);
+      box(-0.95,0.88,0,0.3,0.85,0.95,0xdfcda9,0,sofa);box(0.95,0.88,0,0.3,0.85,0.95,0xdfcda9,0,sofa);
+      box(-0.45,0.84,0.08,0.78,0.18,0.72,0xf0e4cc,0,sofa);box(0.45,0.84,0.08,0.78,0.18,0.72,0xf0e4cc,0,sofa);
+      const pil1=box(-0.52,1.12,-0.18,0.52,0.52,0.16,0xb03030,0,sofa);pil1.rotation.z=0.14;
+      const pil2=box(0.18,1.1,-0.2,0.5,0.5,0.16,0x8c2b2b,0,sofa);pil2.rotation.z=-0.1;
+      const blanket=box(0.78,0.95,0.18,0.62,0.75,0.1,0xa83232,0,sofa);blanket.rotation.x=0.25;blanket.rotation.z=0.12;
+      [[-0.85,-0.35],[0.85,-0.35],[-0.85,0.35],[0.85,0.35]].forEach(([x,z])=>cyl(x,0.13,z,0.05,0.04,0.26,0x6e4a2c,sofa));
+      // ----- 扶手椅（左前景，深藍＋毛毯）＋立燈 -----
+      const arm=new THREE.Group();arm.position.set(-3.05,0,-0.25);arm.rotation.y=0.45;scene3d.add(arm);
+      box(0,0.52,0,1.05,0.55,0.95,0x24405e,0,arm);
+      box(0,1.2,-0.4,1.05,1.25,0.28,0x24405e,0,arm);
+      box(-0.55,0.88,0,0.26,0.85,0.95,0x1e3852,0,arm);box(0.55,0.88,0,0.26,0.85,0.95,0x1e3852,0,arm);
+      box(0,0.84,0.08,0.8,0.18,0.7,0x2c4d70,0,arm);
+      const apil=box(0,1.12,-0.18,0.55,0.55,0.15,0xf0e4cc,0,arm);apil.rotation.z=-0.08;
+      const abl=box(-0.5,1.15,-0.1,0.4,0.85,0.09,0xcbb593,0,arm);
+      [[-0.42,-0.35],[0.42,-0.35],[-0.42,0.35],[0.42,0.35]].forEach(([x,z])=>cyl(x,0.13,z,0.05,0.04,0.26,0x4a3220,arm));
+      cyl(-3.85,0.95,-1.5,0.045,0.06,1.9,0x6e4a2c);
+      const shade=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.42,0.55,18,1,true),
+        new THREE.MeshStandardMaterial({color:0xf7e3bc,emissive:0xffc95e,emissiveIntensity:0.85,side:THREE.DoubleSide}));
+      shade.position.set(-3.85,2.05,-1.5);scene3d.add(shade);
+      const lampLight=new THREE.PointLight(0xffd9a0,0.75,6);lampLight.position.set(-3.85,2.0,-1.2);scene3d.add(lampLight);
+      // ----- 茶几＋蠟燭＋熱可可（左前景）-----
+      const table=new THREE.Group();table.position.set(-2.45,0,0.8);scene3d.add(table);
+      cyl(0,0.62,0,0.85,0.85,0.09,0x8a5a33,table);
+      cyl(0,0.3,0,0.09,0.13,0.6,0x6e4a2c,table);cyl(0,0.05,0,0.42,0.48,0.09,0x6e4a2c,table);
+      candle(-0.3,0.67,0.15,0.3,table);candle(-0.05,0.67,-0.2,0.42,table);candle(0.22,0.67,0.22,0.24,table);
+      cyl(0.48,0.78,-0.25,0.13,0.11,0.22,0xb03030,table);sph(0.48,0.92,-0.25,0.1,0xffffff,table);
+      box(-0.45,0.7,-0.35,0.5,0.07,0.38,0x7a2e2e,0.4,table);
+      // 天花板花環垂弧＋暖燈串（橫跨上方）
+      const swag=[];for(let i=0;i<=26;i++){const x=-4.6+i*(9.2/26);
+        swag.push([x,4.62-Math.abs(Math.sin(i/26*Math.PI*2))*0.34,-3.05]);}
+      garland(swag);
+      const ceil=[];for(let i=0;i<=20;i++){const x=-4.4+i*0.44;
+        ceil.push(warmBulb(x,4.42-Math.sin(i/20*Math.PI)*0.3,-2.2,0.04));}
+      ceil.forEach(b=>twinkles.push(b));
+      // 小精靈（保留三隻，位置配合新佈局）
       const elf=(x,z,ry,phase)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene3d.add(g);
-        cyl(0,0.42,0,0.2,0.27,0.62,0x2e9e5b,g); // 身體
-        box(0,0.42,0.2,0.3,0.09,0.06,0xf2c14e,0,g); // 腰帶扣
-        sph(0,0.92,0,0.24,0xffd9b3,g); // 頭
+        cyl(0,0.42,0,0.2,0.27,0.62,0x2e9e5b,g);
+        box(0,0.42,0.2,0.3,0.09,0.06,0xf2c14e,0,g);
+        sph(0,0.92,0,0.24,0xffd9b3,g);
         sph(-0.09,0.97,0.2,0.04,0x2b2340,g);sph(0.09,0.97,0.2,0.04,0x2b2340,g);
-        sph(-0.15,0.86,0.18,0.055,0xffa8a8,g);sph(0.15,0.86,0.18,0.055,0xffa8a8,g); // 腮紅
+        sph(-0.15,0.86,0.18,0.055,0xffa8a8,g);sph(0.15,0.86,0.18,0.055,0xffa8a8,g);
         [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.3,10),M(0xffd9b3,0.7));
           ear.position.set(s*0.3,0.98,0);ear.rotation.z=s*-1.25;g.add(ear);
-          const arm=cyl(s*0.3,0.55,0.05,0.06,0.07,0.42,0x2e9e5b,g);arm.rotation.z=s*0.85;
+          const armM=cyl(s*0.3,0.55,0.05,0.06,0.07,0.42,0x2e9e5b,g);armM.rotation.z=s*0.85;
           sph(s*0.47,0.72,0.05,0.075,0xffd9b3,g);
-          cyl(s*0.12,0.08,0.03,0.07,0.08,0.18,0xc0392b,g);}); // 紅鞋
+          cyl(s*0.12,0.08,0.03,0.07,0.08,0.18,0xc0392b,g);});
         const hat=new THREE.Mesh(new THREE.ConeGeometry(0.27,0.55,16),M(0x2e9e5b,0.85));
         hat.position.set(0.05,1.32,0);hat.rotation.z=-0.22;hat.castShadow=true;g.add(hat);
         const brim=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.06,10,22),M(0xffffff,0.8));
         brim.rotation.x=Math.PI/2;brim.position.set(0,1.08,0);g.add(brim);
-        sph(0.17,1.56,0,0.09,0xf2c14e,g); // 帽鈴
-        animators3d.push(t=>{g.position.y=Math.abs(Math.sin(t*2.6+phase))*0.14;g.rotation.y=ry+Math.sin(t*1.8+phase)*0.16;});
+        sph(0.17,1.56,0,0.09,0xf2c14e,g);
+        animators3d.push(t=>{g.position.y=Math.abs(Math.sin(t*2.6+phase))*0.13;
+          g.rotation.y=ry+Math.sin(t*1.8+phase)*0.16;});
         return g;};
-      elf(2.35,-1.05,0.35,0);elf(-3.55,-0.5,-0.3,1.7);elf(4.15,-0.45,-0.45,3.4);
-      // 壁爐＋聖誕襪（後牆中央偏左）
-      box(-0.55,0.85,-3.22,2.3,1.7,0.32,0x9a4a3a);
-      box(-0.55,0.62,-3.02,1.25,1.05,0.1,0x2b1a14);
-      const fire=sph(-0.55,0.42,-2.98,0.34,0xff8c3a);fire.scale.set(1.25,0.75,0.4);
-      fire.material=new THREE.MeshStandardMaterial({color:0xff8c3a,emissive:0xff6a00,emissiveIntensity:1.5});
-      const fire2=sph(-0.55,0.55,-2.96,0.2,0xffd166);fire2.scale.set(1.1,0.9,0.4);
-      fire2.material=new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xffb300,emissiveIntensity:1.7});
-      animators3d.push(t=>{fire.scale.y=0.7+0.14*Math.sin(t*7);fire2.scale.y=0.85+0.2*Math.sin(t*9+1);});
-      cyl(-0.85,0.18,-2.95,0.07,0.07,0.7,0x6b4a2f).rotation.z=Math.PI/2;
-      cyl(-0.3,0.15,-2.92,0.06,0.06,0.6,0x5d3a24).rotation.z=Math.PI/2.3;
-      box(-0.55,1.78,-3.18,2.6,0.14,0.48,0x8a5a33); // 壁爐台
-      box(-0.55,1.88,-3.18,2.6,0.06,0.48,0x2e7d4f); // 松枝裝飾
-      const stocking=(x,c)=>{const g=new THREE.Group();g.position.set(x,1.72,-2.9);scene3d.add(g);
-        box(0,-0.3,0,0.3,0.6,0.12,c,0,g);box(0.1,-0.62,0,0.48,0.24,0.12,c,0,g); // 襪筒＋襪腳
-        box(0,-0.03,0,0.34,0.14,0.14,0xffffff,0,g); // 白襪口
-        sph(0,-0.34,0.08,0.07,0xffffff,g);};
-      stocking(-1.45,0xc0392b);stocking(-0.55,0x2e7d4f);stocking(0.35,0xc0392b);
-      const stockingHi=(x,c)=>{const g=new THREE.Group();g.position.set(x,4.05,-3.15);scene3d.add(g);
-        box(0,-0.34,0,0.36,0.68,0.13,c,0,g);box(0.12,-0.72,0,0.56,0.27,0.13,c,0,g);
-        box(0,-0.04,0,0.4,0.16,0.15,0xffffff,0,g);sph(0,-0.4,0.09,0.08,0xffffff,g);};
-      stockingHi(-3.9,0xc0392b);stockingHi(-2.85,0x2e7d4f);stockingHi(1.55,0x2e7d4f);stockingHi(2.6,0xc0392b);
-      // 花圈（壁爐上方）
-      const wreath=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.15,12,28),M(0x2e7d4f,0.9));
-      wreath.position.set(-0.55,2.85,-3.28);scene3d.add(wreath);
-      for(let i=0;i<10;i++){const a=i/10*Math.PI*2;sph(-0.55+Math.cos(a)*0.42,2.85+Math.sin(a)*0.42,-3.14,0.055,i%2?0xe2543e:0xf2c14e);}
-      box(-0.55,2.38,-3.2,0.3,0.16,0.08,0xc0392b); // 蝴蝶結
-      // 拐杖糖裝飾（桌邊）
-      [[-1.65,-1.55],[-4.2,-1.5]].forEach(([x,z])=>{cyl(x,0.45,z,0.045,0.045,0.9,0xffffff);
-        const hook=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.045,10,20,Math.PI),M(0xe2543e,0.6));
-        hook.position.set(x+0.16,0.9,z);scene3d.add(hook);
-        for(let i=0;i<4;i++){const stripe=new THREE.Mesh(new THREE.TorusGeometry(0.05,0.02,8,16),M(0xe2543e,0.6));
-          stripe.rotation.x=Math.PI/2;stripe.position.set(x,0.18+i*0.2,z);scene3d.add(stripe);}});
-      chair(-1.9,-0.7,0xc0392b,Math.PI+0.3);
+      elf(1.62,-0.95,0.35,0);elf(-3.7,-0.85,-0.3,1.7);elf(4.05,-0.55,-0.5,3.4);
     }
     stage.classList.add('has3d');
   }catch(e){stage.classList.remove('has3d');}
