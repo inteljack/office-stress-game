@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.4.2 跨年限定</title>
+<title>辦公室舒壓娃娃 v2.4.3 跨年限定</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -221,7 +221,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.2 跨年限定</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.3 跨年限定</div>
   </section>
 </div>
 
@@ -295,7 +295,7 @@ function charSVG(){
   let eyes='', brows='', mouth='', extra='';
   const eyePair=inner=>`<g>${inner(150-ex)}${inner(150+ex)}</g>`;
   if(expr==='dizzy'){eyes=eyePair(x=>`<text x="${x}" y="${ey+8}" font-size="26" text-anchor="middle">🌀</text>`);mouth=`<path d="M136 140 q7 -7 14 0 q7 7 14 0" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;extra=`<text x="96" y="52" font-size="24">⭐</text><text x="188" y="44" font-size="20">⭐</text>`;}
-  else if(expr==='squeeze'){eyes=eyePair(x=>`<path d="M ${x-11} ${ey-8} L ${x+9} ${ey} L ${x-11} ${ey+8}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round" transform="${x>150?`translate(${2*(150-x)} 0) scale(-1 1) translate(${-2*150} 0)`:''}"/>`);mouth=`<ellipse cx="150" cy="142" rx="11" ry="13" fill="#8a3b4d"/>`;}
+  else if(expr==='squeeze'){eyes=eyePair(x=>{const s=x<150?1:-1;return `<path d="M ${x-11*s} ${ey-8} L ${x+9*s} ${ey} L ${x-11*s} ${ey+8}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`;});mouth=`<ellipse cx="150" cy="142" rx="11" ry="13" fill="#8a3b4d"/>`;}
   else if(expr==='cry'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey} Q ${x} ${ey+10} ${x+12} ${ey}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M134 146 Q150 132 166 146" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;extra=`<path d="M ${150-ex-16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/><path d="M ${150+ex+16} 112 q-8 22 0 30 q8 -8 0 -30" fill="#6ec6ff"/>`;brows=`<path d="M ${150-ex-13} 86 L ${150-ex+11} 92 M ${150+ex+13} 86 L ${150+ex-11} 92" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
   else if(expr==='shock'||expr==='beg'){const r=expr==='beg'?13:11;eyes=eyePair(x=>`<circle cx="${x}" cy="${ey}" r="${r}" fill="#fff" stroke="${dark}" stroke-width="3"/><circle cx="${x}" cy="${ey+2}" r="5" fill="${dark}"/><circle cx="${x-3}" cy="${ey-3}" r="2.4" fill="#fff"/>`);mouth=expr==='beg'?`<path d="M138 144 Q150 136 162 144" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`:`<ellipse cx="150" cy="143" rx="10" ry="13" fill="#8a3b4d"/>`;brows=`<path d="M ${150-ex-12} 84 Q ${150-ex} 76 ${150-ex+12} 84 M ${150+ex-12} 84 Q ${150+ex} 76 ${150+ex+12} 84" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
   else if(expr==='laugh'){eyes=eyePair(x=>`<path d="M ${x-12} ${ey-4} Q ${x} ${ey+9} ${x+12} ${ey-4}" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>`);mouth=`<path d="M130 134 Q150 166 170 134 Q150 144 130 134 Z" fill="#8a3b4d"/><path d="M140 150 Q150 158 160 150 L157 142 Q150 146 143 142 Z" fill="#ff8fab"/>`;extra=`<path d="M ${150-ex-18} 108 q-9 24 0 34 q9 -10 0 -34" fill="#6ec6ff"/><path d="M ${150+ex+18} 108 q-9 24 0 34 q9 -10 0 -34" fill="#6ec6ff"/>`;brows=`<path d="M ${150-ex-12} 84 Q ${150-ex} 76 ${150-ex+12} 86 M ${150+ex-12} 86 Q ${150+ex} 76 ${150+ex+12} 84" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>`;}
