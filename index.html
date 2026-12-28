@@ -415,7 +415,7 @@ function renderScene(){
   renderChars();
   $('#stage').style.background=sc.bg;
   $('#props').innerHTML=sc.props.map(([e,x,y])=>`<span style="left:${x}%;top:${y}%">${e}</span>`).join('');
-  $('#sceneTabs').innerHTML=SCENES.map(s=>`<button class="tab ${s.id===sceneId?'on':''}" data-scene="${s.id}">${s.label}</button>`).join('');
+  $('#sceneTabs').innerHTML=[...SCENES].reverse().map(s=>`<button class="tab ${s.id===sceneId?'on':''}" data-scene="${s.id}">${s.label}</button>`).join('');
   document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{sceneId=b.dataset.scene;renderScene();say(pick(['換場景了…我有不好的預感🥺','這裡…你又想幹嘛？','好吧，來吧，我準備好了（抖）']));setExpr('beg',1200);});
   $('#actions').innerHTML=sc.actions.map((a,i)=>`<button class="act" data-act="${i}">${a.icon} ${a.label}<small>${a.sub}</small></button>`).join('');
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>doAction(sc.actions[+b.dataset.act]));
@@ -499,7 +499,7 @@ const TOOLS=[
 ];
 const tool=()=>TOOLS.find(t=>t.id===toolId);
 function renderTools(){
-  $('#toolBar').innerHTML='<span class="tlabel">武器</span>'+TOOLS.map(t=>`<button class="tool ${t.id===toolId?'on':''}" data-tool="${t.id}">${t.icon} ${t.label}</button>`).join('');
+  $('#toolBar').innerHTML='<span class="tlabel">武器</span>'+[...TOOLS].reverse().map(t=>`<button class="tool ${t.id===toolId?'on':''}" data-tool="${t.id}">${t.icon} ${t.label}</button>`).join('');
   document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{toolId=b.dataset.tool;renderTools();unlockAudio();snd('poke');say(pick(['你拿那個幹嘛…🥺','不要過來！我很乖的！','那個看起來好痛的樣子…']));setExpr('beg',1000);});
 }
 const PARTS={
