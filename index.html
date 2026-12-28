@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.4.1 跨年限定</title>
+<title>辦公室舒壓娃娃 v2.4.2 跨年限定</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -221,7 +221,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.1 跨年限定</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.2 跨年限定</div>
   </section>
 </div>
 
@@ -754,6 +754,11 @@ function swipeAttack(dx,dy,speed,x,y){
   const tl=tool();
   if(tl.id==='feather'){hitMark(x,y,'🪶');playAnim('anim-dodge');setExpr('laugh',1700);say(pick(FEATHER_LINES));particles(tl.p,14);snd('tickle');addStress(8);return;}
   if(tl.id==='fire'||tl.id==='freeze'){hitMark(x,y,tl.icon);particles(tl.p,14);snd(tl.snd);setStatus(tl.id==='fire'?'burn':'freeze');addStress(8);return;}
+  if(tl.id==='candy'){hitMark(x,y,'🍬');playAnim('anim-belly');setExpr('happy',1500);say(pick(['黏黏的！糖果黏在臉上了啦！','好甜…咦，這是獎勵還是攻擊？','糖果雨！我投降，我吃還不行嗎🍬']));particles(tl.p,16);snd(tl.snd);addStress(4);return;}
+  if(tl.id==='snowball'){hitMark(x,y,'❄️');playAnim('anim-shiver');setTimeout(()=>playAnim('anim-shake'),650);setExpr('shock',1500);say(pick(['啪！雪球炸開了，好冰好冰！','冷冷冷，雪進到領口了！','牙齒在打鼓…咯咯咯…']));particles(['❄️','💦','⚪'],16);snd(tl.snd);addSnow(1);addStress(7);return;}
+  if(tl.id==='water'){hitMark(x,y,'💦');sprayWater(x,y);setWet();playAnim('anim-shake');setExpr('shock',1500);say(pick(['哇！全濕了！頭髮都塌了！','滋滋滋…我變落湯雞了！','眼鏡上都是水啦！']));particles(tl.p,14);snd(tl.snd);addStress(7);return;}
+  if(tl.id==='chili'){hitMark(x,y,'🌶️');playAnim('anim-shake');setExpr('hot',1500);say(pick(['好辣好辣！嘴巴著火了啦！','辣椒滑過來也算攻擊嗎？！','水…快給我水！']));particles(tl.p,14);snd(tl.snd);addStress(8);return;}
+  if(tl.id==='poke'||tl.id==='pillow'){hitMark(x,y,tl.id==='poke'?'👉':'💤');playAnim(tl.id==='poke'?'anim-wobble':'anim-shake');setExpr(tl.expr,1500);say(tl.id==='poke'?pick(['戳戳戳…我凹下去了啦！','不要一直戳，會漏氣的！']):pick(['枕頭飛過來了！好軟…好暈','這是枕頭大戰嗎？！']));particles(tl.p,12);snd(tl.snd);addStress(6);return;}
   const power=Math.round(8+Math.min(10,speed/90));
   const box=$('#charWrap');
   box.style.setProperty('--flyx',Math.max(-110,Math.min(110,dx*0.55))+'px');
@@ -765,9 +770,8 @@ function swipeAttack(dx,dy,speed,x,y){
   particles(['🖐️','💨','⭐','💫'],16);snd('whoosh');setTimeout(()=>{snd('slap');squeak(1020);},70);
   addStress(power);if(navigator.vibrate)navigator.vibrate([30,40,60]);
   {const r=charRect();addMark(x,y,tl.id==='foot'||tl.id==='hammer'||tl.id==='mace'||tl.id==='cane'?'bruise':'red',partAt((x-r.left)/r.w,(y-r.top)/r.h));}
-  if(tl.id==='snowball')addSnow(1);
-  if(speed>620&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！',true),650);
-  if(speed>560)setTimeout(()=>knockOffChair(),380);
+  if(speed>620&&['slap','foot','hammer','mace'].includes(tl.id)&&breakGlasses())setTimeout(()=>say('我的眼鏡！被甩巴掌打裂了啦！',true),650);
+  if(speed>560&&['slap','foot','hammer','mace'].includes(tl.id))setTimeout(()=>knockOffChair(),380);
 }
 function bindGestures(){
   const st=$('#stage');
