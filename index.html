@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.4.4 跨年限定</title>
+<title>辦公室舒壓娃娃 v2.4.5 跨年限定</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -227,7 +227,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.4 跨年限定</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.5 跨年限定</div>
   </section>
 </div>
 
@@ -415,22 +415,38 @@ function scene(){return SCENES.find(s=>s.id===sceneId)}
 function nyCountdown(now){
   now=now||new Date();
   const y=now.getFullYear(),pad=n=>String(n).padStart(2,'0');
-  if(now.getMonth()===0&&now.getDate()===1)return{label:'🎉 '+y+' 新年快樂！',main:'Happy New Year',final:false};
+  if(now.getMonth()===0&&now.getDate()===1)return{label:'🎉 '+y+' 新年快樂！',main:'Happy New Year',final:false,greeting:true};
   const target=new Date(y+1,0,1);
   let s=Math.max(0,Math.floor((target-now)/1000));
   const d=Math.floor(s/86400);s%=86400;
   const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;
   return{label:'🎆 '+(y+1)+' 跨年倒數',main:(d?d+'天 ':'')+pad(hh)+':'+pad(mm)+':'+pad(ss),final:(target-now)<=10000};
 }
-let nyTimer=null,nyLast='';
+let nyTimer=null,nyLast='',nyWasCountdown=false,nyCelebratedYear=0;
+function nyCelebrate(y){
+  celebrateUntil=Date.now()+4000;
+  say('🎉 '+y+' 新年快樂！我們一起跨過來啦！');
+  setExpr('happy',3000);playAnim('anim-jump');
+  particles(['🎆','🎉','🎊','✨','⭐'],30);
+  setTimeout(()=>{particles(['🎆','✨','🎉','💖'],26);playAnim('anim-bounce');},700);
+  setTimeout(()=>particles(['🎊','🎆','⭐','✨'],26),1400);
+  snd('fanfare');
+  if(navigator.vibrate)navigator.vibrate([60,40,60,40,120]);
+}
 function updateNyCount(){
   const el=$('#nyCount');if(!el)return;
   const on=sceneId==='newyear';
   el.classList.toggle('on',on);
   if(!on){clearInterval(nyTimer);nyTimer=null;nyLast='';return;}
-  const draw=()=>{const c=nyCountdown(),html=c.label+'<b>'+c.main+'</b>';
+  const draw=()=>{const now=new Date(),c=nyCountdown(now),html=c.label+'<b>'+c.main+'</b>';
     if(html!==nyLast){el.innerHTML=html;nyLast=html;}
-    el.classList.toggle('final',c.final);};
+    el.classList.toggle('final',c.final);
+    if(c.greeting){
+      const secsIntoYear=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+      if(nyWasCountdown&&secsIntoYear<60&&nyCelebratedYear!==now.getFullYear()){
+        nyCelebratedYear=now.getFullYear();nyCelebrate(now.getFullYear());
+      }
+    }else nyWasCountdown=true;};
   draw();
   if(!nyTimer)nyTimer=setInterval(()=>{if(sceneId!=='newyear'){updateNyCount();return;}draw();},250);
 }
