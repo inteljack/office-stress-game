@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>辦公室舒壓娃娃 v2.4.5 跨年限定</title>
+<title>辦公室舒壓娃娃 v2.4.7 跨年限定</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -165,6 +165,23 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
 #snowmanFx{position:absolute;inset:-4% -10%;z-index:5;pointer-events:none;display:none}
 #snowmanFx.on{display:block;animation:snowmanbob 1.6s ease-in-out infinite}
 @keyframes snowmanbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+
+  /* v2.4.7 CSS detail pass: moonstone/obsidian, concentric radius, 6-layer shadow, 44px targets (no og change) */
+  :root{--moon:#f7f3ec;--obs:#262233;--r-out:24px;--pad:7px;--r-in:calc(var(--r-out) - var(--pad));
+    --shadow6:0 1px 1px rgba(38,34,51,.06),0 2px 3px rgba(38,34,51,.07),0 4px 7px rgba(38,34,51,.08),0 8px 14px rgba(38,34,51,.08),0 16px 28px rgba(38,34,51,.09),0 28px 48px rgba(38,34,51,.10)}
+  @supports (corner-shape:squircle){.card,.stage,.meterwrap{corner-shape:squircle}}
+  .card{border-radius:var(--r-out);box-shadow:var(--shadow6)}
+  .preview{border-radius:var(--r-in)}
+  .chip,.tab,.quick button{min-height:44px;background:var(--moon);box-shadow:0 1px 2px rgba(38,34,51,.12),inset 0 1px 0 #fdfbf7;transition:transform .15s,background .25s}
+  .chip:active,.tab:active,.quick button:active{transform:scale(.96)}
+  .sw{width:44px;height:44px}
+  .tab.on{background:var(--obs);color:var(--moon)}
+  .btn,.act,.iconbtn{min-height:44px;background:var(--moon);box-shadow:var(--shadow6)}
+  .btn.primary{color:var(--moon)}
+  .meterwrap{border-radius:var(--r-in);box-shadow:var(--shadow6);background:var(--moon)}
+  .stage{border-radius:var(--r-out);box-shadow:var(--shadow6)}
+  .bubble{background:var(--moon);border-radius:var(--r-in);box-shadow:var(--shadow6)}
+  input{min-height:44px}
 </style>
 </head>
 <body>
@@ -227,7 +244,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);border-radius:12px;paddi
         <div class="quick" id="quickScold"></div>
       </div>
     </div>
-    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.5 跨年限定</div>
+    <div class="hint">👆 點不同部位反應不同・🖐️ 在娃娃身上快速滑動可以甩巴掌（越快越痛）・連續出手有 Combo<br>辦公室舒壓娃娃 v2.4.7 跨年限定</div>
   </section>
 </div>
 
